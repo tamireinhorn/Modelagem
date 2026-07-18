@@ -1,0 +1,1787 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-07-18T19:36:59Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "relation/1604426",
+        "colour": "#D1AA00",
+        "from": "Saracuruna",
+        "interval": "40",
+        "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+        "name": "Linha Vila Inhomirim: Saracuruna → Vila Inhomirim",
+        "network": "SuperVia",
+        "network:wikidata": "Q1125591",
+        "network:wikipedia": "en:SuperVia",
+        "opening_hours": "Mo-Su 04:50-21:00",
+        "operator": "SuperVia",
+        "public_transport:version": "2",
+        "ref": "SAR-VIN",
+        "route": "train",
+        "service": "commuter",
+        "to": "Vila Inhomirim",
+        "type": "route",
+        "wheelchair": "limited",
+        "wikidata": "Q10318744"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.2469831,
+            -22.677619
+          ],
+          [
+            -43.2468689,
+            -22.6775412
+          ],
+          [
+            -43.2467578,
+            -22.6774655
+          ],
+          [
+            -43.2462857,
+            -22.6771537
+          ],
+          [
+            -43.2459797,
+            -22.6769879
+          ],
+          [
+            -43.244,
+            -22.6760407
+          ],
+          [
+            -43.2437803,
+            -22.6759356
+          ],
+          [
+            -43.2435477,
+            -22.6758311
+          ],
+          [
+            -43.2433281,
+            -22.6757254
+          ],
+          [
+            -43.2430957,
+            -22.6756215
+          ],
+          [
+            -43.2421721,
+            -22.6752205
+          ],
+          [
+            -43.2418745,
+            -22.6750966
+          ],
+          [
+            -43.2417666,
+            -22.6750465
+          ],
+          [
+            -43.2416703,
+            -22.6750017
+          ],
+          [
+            -43.2379379,
+            -22.6732872
+          ],
+          [
+            -43.2347139,
+            -22.6718188
+          ],
+          [
+            -43.2339932,
+            -22.6714226
+          ],
+          [
+            -43.2333712,
+            -22.6710021
+          ],
+          [
+            -43.2330166,
+            -22.67071
+          ],
+          [
+            -43.2327258,
+            -22.670392
+          ],
+          [
+            -43.2324794,
+            -22.6700843
+          ],
+          [
+            -43.2323902,
+            -22.6699853
+          ],
+          [
+            -43.2322283,
+            -22.669794
+          ],
+          [
+            -43.2312147,
+            -22.6685454
+          ],
+          [
+            -43.2309934,
+            -22.668161
+          ],
+          [
+            -43.2308477,
+            -22.6678828
+          ],
+          [
+            -43.2307611,
+            -22.6675856
+          ],
+          [
+            -43.2307098,
+            -22.6672249
+          ],
+          [
+            -43.2306567,
+            -22.6665683
+          ],
+          [
+            -43.2306168,
+            -22.6637903
+          ],
+          [
+            -43.230558,
+            -22.6597324
+          ],
+          [
+            -43.2305356,
+            -22.658182
+          ],
+          [
+            -43.2305185,
+            -22.6576155
+          ],
+          [
+            -43.2304529,
+            -22.6570191
+          ],
+          [
+            -43.2303168,
+            -22.6564549
+          ],
+          [
+            -43.2300937,
+            -22.6558371
+          ],
+          [
+            -43.2299781,
+            -22.6555715
+          ],
+          [
+            -43.2298276,
+            -22.6552668
+          ],
+          [
+            -43.2296209,
+            -22.6549625
+          ],
+          [
+            -43.2289401,
+            -22.6540579
+          ],
+          [
+            -43.2281406,
+            -22.6530343
+          ],
+          [
+            -43.2281257,
+            -22.6530152
+          ],
+          [
+            -43.2274662,
+            -22.6521847
+          ],
+          [
+            -43.2270805,
+            -22.6516592
+          ],
+          [
+            -43.2263376,
+            -22.6507131
+          ],
+          [
+            -43.2243169,
+            -22.6481361
+          ],
+          [
+            -43.2233359,
+            -22.6469383
+          ],
+          [
+            -43.2225406,
+            -22.6459279
+          ],
+          [
+            -43.2212073,
+            -22.6442109
+          ],
+          [
+            -43.2211713,
+            -22.6441679
+          ],
+          [
+            -43.2210362,
+            -22.644007
+          ],
+          [
+            -43.2209218,
+            -22.6438572
+          ],
+          [
+            -43.220523,
+            -22.6433623
+          ],
+          [
+            -43.2195736,
+            -22.6421196
+          ],
+          [
+            -43.2187587,
+            -22.6411044
+          ],
+          [
+            -43.217548,
+            -22.6395295
+          ],
+          [
+            -43.2172736,
+            -22.6392379
+          ],
+          [
+            -43.2160003,
+            -22.6376261
+          ],
+          [
+            -43.2138869,
+            -22.6349034
+          ],
+          [
+            -43.2124817,
+            -22.6331225
+          ],
+          [
+            -43.2111087,
+            -22.6313824
+          ],
+          [
+            -43.2110965,
+            -22.6313668
+          ],
+          [
+            -43.2110631,
+            -22.6313188
+          ],
+          [
+            -43.2106878,
+            -22.6308414
+          ],
+          [
+            -43.2104237,
+            -22.6305051
+          ],
+          [
+            -43.2098448,
+            -22.6297586
+          ],
+          [
+            -43.2096813,
+            -22.6295423
+          ],
+          [
+            -43.2088668,
+            -22.6284646
+          ],
+          [
+            -43.2081681,
+            -22.6275955
+          ],
+          [
+            -43.2078545,
+            -22.6272055
+          ],
+          [
+            -43.2068833,
+            -22.6259755
+          ],
+          [
+            -43.2062047,
+            -22.6251047
+          ],
+          [
+            -43.2057262,
+            -22.6244939
+          ],
+          [
+            -43.2054432,
+            -22.6241352
+          ],
+          [
+            -43.2039704,
+            -22.6222476
+          ],
+          [
+            -43.2038016,
+            -22.6220352
+          ],
+          [
+            -43.203475,
+            -22.6216436
+          ],
+          [
+            -43.2030295,
+            -22.6211956
+          ],
+          [
+            -43.2025767,
+            -22.6208757
+          ],
+          [
+            -43.2024058,
+            -22.6207557
+          ],
+          [
+            -43.2021356,
+            -22.620585
+          ],
+          [
+            -43.2014265,
+            -22.6202357
+          ],
+          [
+            -43.2006617,
+            -22.6199381
+          ],
+          [
+            -43.2004296,
+            -22.6198664
+          ],
+          [
+            -43.1985938,
+            -22.6192393
+          ],
+          [
+            -43.1985367,
+            -22.6192199
+          ],
+          [
+            -43.1984389,
+            -22.6191867
+          ],
+          [
+            -43.1984056,
+            -22.6191754
+          ],
+          [
+            -43.1976619,
+            -22.6189286
+          ],
+          [
+            -43.1970948,
+            -22.6187316
+          ],
+          [
+            -43.1949625,
+            -22.618004
+          ],
+          [
+            -43.1932608,
+            -22.6174064
+          ],
+          [
+            -43.1931904,
+            -22.6173822
+          ],
+          [
+            -43.1899042,
+            -22.6162713
+          ],
+          [
+            -43.1896942,
+            -22.6161891
+          ],
+          [
+            -43.1894867,
+            -22.616106
+          ],
+          [
+            -43.1892817,
+            -22.6160047
+          ],
+          [
+            -43.1890297,
+            -22.6158681
+          ],
+          [
+            -43.1883261,
+            -22.6154409
+          ],
+          [
+            -43.1875797,
+            -22.6149705
+          ],
+          [
+            -43.1870684,
+            -22.6146483
+          ],
+          [
+            -43.1862836,
+            -22.6141508
+          ],
+          [
+            -43.1835057,
+            -22.6124154
+          ],
+          [
+            -43.1828484,
+            -22.6120002
+          ],
+          [
+            -43.1819762,
+            -22.6114407
+          ],
+          [
+            -43.1814364,
+            -22.6111115
+          ],
+          [
+            -43.1806605,
+            -22.610624
+          ],
+          [
+            -43.1806135,
+            -22.6105913
+          ],
+          [
+            -43.1805384,
+            -22.6105314
+          ],
+          [
+            -43.1799464,
+            -22.6099668
+          ],
+          [
+            -43.1796124,
+            -22.6095201
+          ],
+          [
+            -43.1795332,
+            -22.6093734
+          ],
+          [
+            -43.1794147,
+            -22.6091536
+          ],
+          [
+            -43.1792731,
+            -22.6087726
+          ],
+          [
+            -43.1791677,
+            -22.6084096
+          ],
+          [
+            -43.1790709,
+            -22.6077118
+          ],
+          [
+            -43.1789778,
+            -22.6072389
+          ],
+          [
+            -43.178635,
+            -22.6041303
+          ],
+          [
+            -43.17862,
+            -22.6033751
+          ],
+          [
+            -43.1786441,
+            -22.6030549
+          ],
+          [
+            -43.1786951,
+            -22.6027045
+          ],
+          [
+            -43.1787973,
+            -22.602319
+          ],
+          [
+            -43.178918,
+            -22.6019473
+          ],
+          [
+            -43.1791997,
+            -22.6012148
+          ],
+          [
+            -43.1804777,
+            -22.5981423
+          ],
+          [
+            -43.1822453,
+            -22.5939455
+          ],
+          [
+            -43.184368,
+            -22.5887995
+          ],
+          [
+            -43.1844268,
+            -22.5886572
+          ],
+          [
+            -43.1847912,
+            -22.587776
+          ],
+          [
+            -43.1851114,
+            -22.5868775
+          ],
+          [
+            -43.185859,
+            -22.5843089
+          ],
+          [
+            -43.1860564,
+            -22.58322
+          ],
+          [
+            -43.1860824,
+            -22.5830226
+          ],
+          [
+            -43.1860912,
+            -22.5828731
+          ],
+          [
+            -43.1861565,
+            -22.5820186
+          ],
+          [
+            -43.1861529,
+            -22.5815577
+          ],
+          [
+            -43.1861016,
+            -22.5806198
+          ],
+          [
+            -43.1860162,
+            -22.5798206
+          ],
+          [
+            -43.1858516,
+            -22.5784114
+          ],
+          [
+            -43.1855908,
+            -22.5761777
+          ],
+          [
+            -43.1858516,
+            -22.5784114
+          ],
+          [
+            -43.1855305,
+            -22.5756438
+          ],
+          [
+            -43.1855232,
+            -22.5755827
+          ],
+          [
+            -43.1852884,
+            -22.5734606
+          ],
+          [
+            -43.1852625,
+            -22.5732678
+          ],
+          [
+            -43.1851631,
+            -22.5729479
+          ],
+          [
+            -43.1850653,
+            -22.5725979
+          ],
+          [
+            -43.1850252,
+            -22.5724426
+          ],
+          [
+            -43.1849971,
+            -22.5722185
+          ],
+          [
+            -43.184911,
+            -22.5713836
+          ],
+          [
+            -43.1848812,
+            -22.5710207
+          ],
+          [
+            -43.1848298,
+            -22.5706387
+          ]
+        ]
+      },
+      "id": "relation/1604426"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "relation/9963644",
+        "colour": "#D1AA00",
+        "from": "Vila Inhomirim",
+        "interval": "40",
+        "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+        "name": "Linha Vila Inhomirim: Vila Inhomirim→Saracuruna",
+        "network": "SuperVia",
+        "network:wikidata": "Q1125591",
+        "network:wikipedia": "en:SuperVia",
+        "opening_hours": "Mo-Su 04:50-21:00",
+        "operator": "SuperVia",
+        "public_transport:version": "2",
+        "ref": "SAR-VIN",
+        "route": "train",
+        "service": "commuter",
+        "to": "Saracuruna",
+        "type": "route",
+        "wikidata": "Q10318744"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.2469831,
+            -22.677619
+          ],
+          [
+            -43.2468689,
+            -22.6775412
+          ],
+          [
+            -43.2467578,
+            -22.6774655
+          ],
+          [
+            -43.2462857,
+            -22.6771537
+          ],
+          [
+            -43.2459797,
+            -22.6769879
+          ],
+          [
+            -43.244,
+            -22.6760407
+          ],
+          [
+            -43.2437803,
+            -22.6759356
+          ],
+          [
+            -43.2435477,
+            -22.6758311
+          ],
+          [
+            -43.2433281,
+            -22.6757254
+          ],
+          [
+            -43.2430957,
+            -22.6756215
+          ],
+          [
+            -43.2421721,
+            -22.6752205
+          ],
+          [
+            -43.2418745,
+            -22.6750966
+          ],
+          [
+            -43.2417666,
+            -22.6750465
+          ],
+          [
+            -43.2416703,
+            -22.6750017
+          ],
+          [
+            -43.2379379,
+            -22.6732872
+          ],
+          [
+            -43.2347139,
+            -22.6718188
+          ],
+          [
+            -43.2339932,
+            -22.6714226
+          ],
+          [
+            -43.2333712,
+            -22.6710021
+          ],
+          [
+            -43.2330166,
+            -22.67071
+          ],
+          [
+            -43.2327258,
+            -22.670392
+          ],
+          [
+            -43.2324794,
+            -22.6700843
+          ],
+          [
+            -43.2323902,
+            -22.6699853
+          ],
+          [
+            -43.2322283,
+            -22.669794
+          ],
+          [
+            -43.2312147,
+            -22.6685454
+          ],
+          [
+            -43.2309934,
+            -22.668161
+          ],
+          [
+            -43.2308477,
+            -22.6678828
+          ],
+          [
+            -43.2307611,
+            -22.6675856
+          ],
+          [
+            -43.2307098,
+            -22.6672249
+          ],
+          [
+            -43.2306567,
+            -22.6665683
+          ],
+          [
+            -43.2306168,
+            -22.6637903
+          ],
+          [
+            -43.230558,
+            -22.6597324
+          ],
+          [
+            -43.2305356,
+            -22.658182
+          ],
+          [
+            -43.2305185,
+            -22.6576155
+          ],
+          [
+            -43.2304529,
+            -22.6570191
+          ],
+          [
+            -43.2303168,
+            -22.6564549
+          ],
+          [
+            -43.2300937,
+            -22.6558371
+          ],
+          [
+            -43.2299781,
+            -22.6555715
+          ],
+          [
+            -43.2298276,
+            -22.6552668
+          ],
+          [
+            -43.2296209,
+            -22.6549625
+          ],
+          [
+            -43.2289401,
+            -22.6540579
+          ],
+          [
+            -43.2281406,
+            -22.6530343
+          ],
+          [
+            -43.2281257,
+            -22.6530152
+          ],
+          [
+            -43.2274662,
+            -22.6521847
+          ],
+          [
+            -43.2270805,
+            -22.6516592
+          ],
+          [
+            -43.2263376,
+            -22.6507131
+          ],
+          [
+            -43.2243169,
+            -22.6481361
+          ],
+          [
+            -43.2233359,
+            -22.6469383
+          ],
+          [
+            -43.2225406,
+            -22.6459279
+          ],
+          [
+            -43.2212073,
+            -22.6442109
+          ],
+          [
+            -43.2211713,
+            -22.6441679
+          ],
+          [
+            -43.2210362,
+            -22.644007
+          ],
+          [
+            -43.2209218,
+            -22.6438572
+          ],
+          [
+            -43.220523,
+            -22.6433623
+          ],
+          [
+            -43.2195736,
+            -22.6421196
+          ],
+          [
+            -43.2187587,
+            -22.6411044
+          ],
+          [
+            -43.217548,
+            -22.6395295
+          ],
+          [
+            -43.2172736,
+            -22.6392379
+          ],
+          [
+            -43.2160003,
+            -22.6376261
+          ],
+          [
+            -43.2138869,
+            -22.6349034
+          ],
+          [
+            -43.2124817,
+            -22.6331225
+          ],
+          [
+            -43.2111087,
+            -22.6313824
+          ],
+          [
+            -43.2110965,
+            -22.6313668
+          ],
+          [
+            -43.2110631,
+            -22.6313188
+          ],
+          [
+            -43.2106878,
+            -22.6308414
+          ],
+          [
+            -43.2104237,
+            -22.6305051
+          ],
+          [
+            -43.2098448,
+            -22.6297586
+          ],
+          [
+            -43.2096813,
+            -22.6295423
+          ],
+          [
+            -43.2088668,
+            -22.6284646
+          ],
+          [
+            -43.2081681,
+            -22.6275955
+          ],
+          [
+            -43.2078545,
+            -22.6272055
+          ],
+          [
+            -43.2068833,
+            -22.6259755
+          ],
+          [
+            -43.2062047,
+            -22.6251047
+          ],
+          [
+            -43.2057262,
+            -22.6244939
+          ],
+          [
+            -43.2054432,
+            -22.6241352
+          ],
+          [
+            -43.2039704,
+            -22.6222476
+          ],
+          [
+            -43.2038016,
+            -22.6220352
+          ],
+          [
+            -43.203475,
+            -22.6216436
+          ],
+          [
+            -43.2030295,
+            -22.6211956
+          ],
+          [
+            -43.2025767,
+            -22.6208757
+          ],
+          [
+            -43.2024058,
+            -22.6207557
+          ],
+          [
+            -43.2021356,
+            -22.620585
+          ],
+          [
+            -43.2014265,
+            -22.6202357
+          ],
+          [
+            -43.2006617,
+            -22.6199381
+          ],
+          [
+            -43.2004296,
+            -22.6198664
+          ],
+          [
+            -43.1985938,
+            -22.6192393
+          ],
+          [
+            -43.1985367,
+            -22.6192199
+          ],
+          [
+            -43.1984389,
+            -22.6191867
+          ],
+          [
+            -43.1984056,
+            -22.6191754
+          ],
+          [
+            -43.1976619,
+            -22.6189286
+          ],
+          [
+            -43.1970948,
+            -22.6187316
+          ],
+          [
+            -43.1949625,
+            -22.618004
+          ],
+          [
+            -43.1932608,
+            -22.6174064
+          ],
+          [
+            -43.1931904,
+            -22.6173822
+          ],
+          [
+            -43.1899042,
+            -22.6162713
+          ],
+          [
+            -43.1896942,
+            -22.6161891
+          ],
+          [
+            -43.1894867,
+            -22.616106
+          ],
+          [
+            -43.1892817,
+            -22.6160047
+          ],
+          [
+            -43.1890297,
+            -22.6158681
+          ],
+          [
+            -43.1883261,
+            -22.6154409
+          ],
+          [
+            -43.1875797,
+            -22.6149705
+          ],
+          [
+            -43.1870684,
+            -22.6146483
+          ],
+          [
+            -43.1862836,
+            -22.6141508
+          ],
+          [
+            -43.1835057,
+            -22.6124154
+          ],
+          [
+            -43.1828484,
+            -22.6120002
+          ],
+          [
+            -43.1819762,
+            -22.6114407
+          ],
+          [
+            -43.1814364,
+            -22.6111115
+          ],
+          [
+            -43.1806605,
+            -22.610624
+          ],
+          [
+            -43.1806135,
+            -22.6105913
+          ],
+          [
+            -43.1805384,
+            -22.6105314
+          ],
+          [
+            -43.1799464,
+            -22.6099668
+          ],
+          [
+            -43.1796124,
+            -22.6095201
+          ],
+          [
+            -43.1795332,
+            -22.6093734
+          ],
+          [
+            -43.1794147,
+            -22.6091536
+          ],
+          [
+            -43.1792731,
+            -22.6087726
+          ],
+          [
+            -43.1791677,
+            -22.6084096
+          ],
+          [
+            -43.1790709,
+            -22.6077118
+          ],
+          [
+            -43.1789778,
+            -22.6072389
+          ],
+          [
+            -43.178635,
+            -22.6041303
+          ],
+          [
+            -43.17862,
+            -22.6033751
+          ],
+          [
+            -43.1786441,
+            -22.6030549
+          ],
+          [
+            -43.1786951,
+            -22.6027045
+          ],
+          [
+            -43.1787973,
+            -22.602319
+          ],
+          [
+            -43.178918,
+            -22.6019473
+          ],
+          [
+            -43.1791997,
+            -22.6012148
+          ],
+          [
+            -43.1804777,
+            -22.5981423
+          ],
+          [
+            -43.1822453,
+            -22.5939455
+          ],
+          [
+            -43.184368,
+            -22.5887995
+          ],
+          [
+            -43.1844268,
+            -22.5886572
+          ],
+          [
+            -43.1847912,
+            -22.587776
+          ],
+          [
+            -43.1851114,
+            -22.5868775
+          ],
+          [
+            -43.185859,
+            -22.5843089
+          ],
+          [
+            -43.1860564,
+            -22.58322
+          ],
+          [
+            -43.1860824,
+            -22.5830226
+          ],
+          [
+            -43.1860912,
+            -22.5828731
+          ],
+          [
+            -43.1861565,
+            -22.5820186
+          ],
+          [
+            -43.1861529,
+            -22.5815577
+          ],
+          [
+            -43.1861016,
+            -22.5806198
+          ],
+          [
+            -43.1860162,
+            -22.5798206
+          ],
+          [
+            -43.1858516,
+            -22.5784114
+          ],
+          [
+            -43.1855908,
+            -22.5761777
+          ],
+          [
+            -43.1858516,
+            -22.5784114
+          ],
+          [
+            -43.1855305,
+            -22.5756438
+          ],
+          [
+            -43.1855232,
+            -22.5755827
+          ],
+          [
+            -43.1852884,
+            -22.5734606
+          ],
+          [
+            -43.1852625,
+            -22.5732678
+          ],
+          [
+            -43.1851631,
+            -22.5729479
+          ],
+          [
+            -43.1850653,
+            -22.5725979
+          ],
+          [
+            -43.1850252,
+            -22.5724426
+          ],
+          [
+            -43.1849971,
+            -22.5722185
+          ],
+          [
+            -43.184911,
+            -22.5713836
+          ],
+          [
+            -43.1848812,
+            -22.5710207
+          ],
+          [
+            -43.1848298,
+            -22.5706387
+          ]
+        ]
+      },
+      "id": "relation/9963644"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6691739664",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 1604426,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Saracuruna",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Saracuruna → Vila Inhomirim",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Vila Inhomirim",
+              "type": "route",
+              "wheelchair": "limited",
+              "wikidata": "Q10318744"
+            }
+          },
+          {
+            "role": "stop",
+            "rel": 9963644,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Vila Inhomirim",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Vila Inhomirim→Saracuruna",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Saracuruna",
+              "type": "route",
+              "wikidata": "Q10318744"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2468689,
+          -22.6775412
+        ]
+      },
+      "id": "node/6691739664"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5457770611",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 1604426,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Saracuruna",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Saracuruna → Vila Inhomirim",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Vila Inhomirim",
+              "type": "route",
+              "wheelchair": "limited",
+              "wikidata": "Q10318744"
+            }
+          },
+          {
+            "role": "stop",
+            "rel": 9963644,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Vila Inhomirim",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Vila Inhomirim→Saracuruna",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Saracuruna",
+              "type": "route",
+              "wikidata": "Q10318744"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2305356,
+          -22.658182
+        ]
+      },
+      "id": "node/5457770611"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5457770612",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 1604426,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Saracuruna",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Saracuruna → Vila Inhomirim",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Vila Inhomirim",
+              "type": "route",
+              "wheelchair": "limited",
+              "wikidata": "Q10318744"
+            }
+          },
+          {
+            "role": "stop",
+            "rel": 9963644,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Vila Inhomirim",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Vila Inhomirim→Saracuruna",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Saracuruna",
+              "type": "route",
+              "wikidata": "Q10318744"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2195736,
+          -22.6421196
+        ]
+      },
+      "id": "node/5457770612"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5457770613",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 1604426,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Saracuruna",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Saracuruna → Vila Inhomirim",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Vila Inhomirim",
+              "type": "route",
+              "wheelchair": "limited",
+              "wikidata": "Q10318744"
+            }
+          },
+          {
+            "role": "stop",
+            "rel": 9963644,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Vila Inhomirim",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Vila Inhomirim→Saracuruna",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Saracuruna",
+              "type": "route",
+              "wikidata": "Q10318744"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2104237,
+          -22.6305051
+        ]
+      },
+      "id": "node/5457770613"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5457770614",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 1604426,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Saracuruna",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Saracuruna → Vila Inhomirim",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Vila Inhomirim",
+              "type": "route",
+              "wheelchair": "limited",
+              "wikidata": "Q10318744"
+            }
+          },
+          {
+            "role": "stop",
+            "rel": 9963644,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Vila Inhomirim",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Vila Inhomirim→Saracuruna",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Saracuruna",
+              "type": "route",
+              "wikidata": "Q10318744"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2024058,
+          -22.6207557
+        ]
+      },
+      "id": "node/5457770614"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5457770615",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 1604426,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Saracuruna",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Saracuruna → Vila Inhomirim",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Vila Inhomirim",
+              "type": "route",
+              "wheelchair": "limited",
+              "wikidata": "Q10318744"
+            }
+          },
+          {
+            "role": "stop",
+            "rel": 9963644,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Vila Inhomirim",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Vila Inhomirim→Saracuruna",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Saracuruna",
+              "type": "route",
+              "wikidata": "Q10318744"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1795332,
+          -22.6093734
+        ]
+      },
+      "id": "node/5457770615"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5457770616",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 1604426,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Saracuruna",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Saracuruna → Vila Inhomirim",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Vila Inhomirim",
+              "type": "route",
+              "wheelchair": "limited",
+              "wikidata": "Q10318744"
+            }
+          },
+          {
+            "role": "stop",
+            "rel": 9963644,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Vila Inhomirim",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Vila Inhomirim→Saracuruna",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Saracuruna",
+              "type": "route",
+              "wikidata": "Q10318744"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1844268,
+          -22.5886572
+        ]
+      },
+      "id": "node/5457770616"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5457770617",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 1604426,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Saracuruna",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Saracuruna → Vila Inhomirim",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Vila Inhomirim",
+              "type": "route",
+              "wheelchair": "limited",
+              "wikidata": "Q10318744"
+            }
+          },
+          {
+            "role": "stop",
+            "rel": 9963644,
+            "reltags": {
+              "colour": "#D1AA00",
+              "from": "Vila Inhomirim",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Vila Inhomirim: Vila Inhomirim→Saracuruna",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-VIN",
+              "route": "train",
+              "service": "commuter",
+              "to": "Saracuruna",
+              "type": "route",
+              "wikidata": "Q10318744"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1848298,
+          -22.5706387
+        ]
+      },
+      "id": "node/5457770617"
+    }
+  ]
+}
