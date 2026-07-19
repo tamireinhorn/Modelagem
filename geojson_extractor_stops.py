@@ -1,14 +1,152 @@
-import geojson
-import geopandas as gpd
 
-def assemble_stops_gpd(file: str) -> gpd.GeoDataFrame:
-    gdf = gpd.read_file(file)
-    stops = gdf[gdf['railway'] == 'stop']
+
+import geopandas as gpd
+from shapely.geometry import Point
+import geopy.distance
+import csv
+TOTAL_TRIP = 2760
+DWELL = 30
+TRIPS = [
+    ("TREM UV101_U", 0, "06:40"),
+    ("TREM UV103_U", 0, "08:40"),
+    ("TREM UV105_U", 0, "11:10"),
+    ("TREM UV107_U", 0, "13:50"),
+    ("TREM UV109_U", 0, "16:30"),
+    ("TREM UV111_U", 0, "19:40"),
+    ("TREM UV113_U", 0, "22:02"),
+    ("TREM UV102_U", 1, "04:45"),
+    ("TREM UV104_U", 1, "07:40"),
+    ("TREM UV106_U", 1, "09:45"),
+    ("TREM UV108_U", 1, "12:25"),
+    ("TREM UV110_U", 1, "15:05"),
+    ("TREM UV112_U", 1, "17:45"),
+    ("TREM UV114_U", 1, "20:40"),
+    ("TREM UV101_S", 0, "06:40"),
+    ("TREM UV103_S", 0, "08:45"),
+    ("TREM UV105_S", 0, "10:55"),
+    ("TREM UV107_S", 0, "14:08"),
+    ("TREM UV109_S", 0, "16:13"),
+    ("TREM UV111_S", 0, "18:53"),
+    ("TREM UV102_S", 1, "05:01"),
+    ("TREM UV104_S", 1, "07:42"),
+    ("TREM UV106_S", 1, "09:49"),
+    ("TREM UV108_S", 1, "11:50"),
+    ("TREM UV110_S", 1, "15:04"),
+    ("TREM UV112_S", 1, "17:38"),
+    ("TREM UV101_D", 0, "07:34"),
+    ("TREM UV103_D", 0, "10:08"),
+    ("TREM UV105_D", 0, "13:23"),
+    ("TREM UV107_D", 0, "15:10"),
+    ("TREM UV109_D", 0, "17:36"),
+    ("TREM UV111_D", 0, "20:06"),
+    ("TREM UV102_D", 1, "04:51"),
+    ("TREM UV104_D", 1, "09:05"),
+    ("TREM UV106_D", 1, "11:33"),
+    ("TREM UV108_D", 1, "14:14"),
+    ("TREM UV110_D", 1, "16:35"),
+    ("TREM UV112_D", 1, "18:34"),
+]
+def assemble_stops_gpd(s: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    new_df = s.copy(deep=True)
+    stops = new_df[new_df['railway'] == 'stop']
     stops.reset_index(drop=True,inplace=True)
     clean_stops = gpd.GeoDataFrame()
     clean_stops['stop_name'] = stops['name']
     clean_stops['stop_lat'] = stops['geometry'].y
     clean_stops['stop_lon'] = stops['geometry'].x
     clean_stops['location_type'] = 0
-    clean_stops['stop_id'] = stops['id']
-    return clean_stops
+    clean_stops['stop_id'] = stops['name'].str.upper().str[:3]
+    return clean_stops # Já serve pro stops.txt
+
+
+def calculate_cumulative_distances(coords: list) -> list:
+    distances = [0.0]
+    for i in range(1, len(coords)):
+        lon1, lat1 = coords[i-1]
+        lon2,lat2 = coords[i]
+        distance = geopy.distance.geodesic((lat1, lon1), (lat2,lon2)).meters
+        distances.append(distances[-1]+distance)
+    return distances
+
+
+def to_sec(hhmm: str) -> int:
+    h, m = hhmm.split(":")
+    return int(h) * 3600 + int(m) * 60
+
+def to_hhmmss(s) -> str:
+    return f"{s//3600:02d}:{s%3600//60:02d}:{s%60:02d}"
+
+def adjust_route(gdf: gpd.GeoDataFrame, stops_geometry_list: list):
+    route = gdf[gdf['type'] == 'route']['geometry'][0] # Assumindo que rota de ida e rota de volta são iguais. 
+    # Aí vamos percorrendo a rota e achando as estações:
+    current_station_index = 0
+    route_station_indices = []
+    for i, c in enumerate(route.coords):
+        current_station = stops_geometry_list[current_station_index]
+        p = Point(c)
+        if p.equals_exact(current_station, tolerance=1e-5):
+            current_station_index+=1
+            route_station_indices.append(i)
+
+    # A rota deve ser do menor route station index até o maior, o resto é manobra e não nos serve.
+    i_start, i_finish = min(route_station_indices), max(route_station_indices)
+    corrected_route = route.coords[i_start:i_finish+1]
+    return corrected_route, route_station_indices
+# Como esperamos que o trem pare DWELL segundos na estação, temos que corrigir os tempos.
+
+
+
+def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[float], running_time: int) -> list:
+    rows = []    
+    forward_ids = list(clean_stops['stop_id'])
+    trip_distance = max(station_distances)
+    forward_arrivals = [round((distance/ trip_distance) * running_time) + max(0,index-1) * DWELL for index, distance in enumerate(station_distances)]
+    rev_d = [trip_distance - x for x in reversed(station_distances)]
+    reverse_arrivals = [round(distance / trip_distance * running_time) + max(0, index-1) * DWELL
+                        for index, distance in enumerate(rev_d)]
+    reverse_ids = forward_ids[::-1]
+    clean_stops['time_to_arrival'] = forward_arrivals
+    for trip_id, direction, departure in TRIPS:
+        trip_start = to_sec(departure)
+        ids = forward_ids if direction == 0 else reverse_ids
+        offsets = forward_arrivals if direction == 0 else reverse_arrivals
+        for seq, (stop_id, off) in enumerate(zip(ids, offsets), start=1):
+            arr = to_hhmmss(trip_start + off)
+            dep = arr if seq in (1, len(ids)) else to_hhmmss(trip_start + off + DWELL)
+            rows.append((trip_id, arr, dep, stop_id, seq))
+    return rows
+
+
+
+
+def build_gtfs(file:str):
+    gdf = gpd.read_file(file)
+    stops = gdf[gdf['railway'] == 'stop']
+    stops_geometry_list = list(stops['geometry'])
+    corrected_route, route_station_indices = adjust_route(gdf, stops_geometry_list)
+    i_start, _ = min(route_station_indices), max(route_station_indices)
+    station_indices = [i - i_start for i in route_station_indices]
+    # Agora sim, distancias
+    distances = calculate_cumulative_distances(corrected_route)
+    assert distances[station_indices[0]] == 0.0
+    assert len(station_indices) == len(stops_geometry_list)
+    intermediate_stations = len(station_indices) - 2
+    running_time = TOTAL_TRIP - intermediate_stations * DWELL # Por que não tem dwell time nos terminais. 
+    clean_stops = assemble_stops_gpd(stops)
+    clean_stops.to_csv('stops.txt',index=False)
+    station_distances = [distances[i] for i in station_indices]
+    assert clean_stops['stop_id'].is_unique
+    clean_stops['distance'] = station_distances
+    rows = calculate_stop_times(running_time=running_time,station_distances=station_distances,clean_stops=clean_stops)
+    # O tempo de chegada na estação é distância proporcional * tempo da viagem, arredondado, em segundos.
+    with open("stop_times.txt", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["trip_id","arrival_time","departure_time","stop_id","stop_sequence"])
+        w.writerows(rows) 
+
+
+
+if __name__ == '__main__':
+    build_gtfs('saracuruna_VI.geojson')
+
+
