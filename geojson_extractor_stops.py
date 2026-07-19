@@ -114,6 +114,9 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
             arr = to_hhmmss(trip_start + off)
             dep = arr if seq in (1, len(ids)) else to_hhmmss(trip_start + off + DWELL)
             rows.append((trip_id, arr, dep, stop_id, seq))
+    assert len(rows) == len(TRIPS) * len(clean_stops)   # 304
+    assert forward_arrivals[-1] == TOTAL_TRIP
+    assert reverse_arrivals[-1] == TOTAL_TRIP
     return rows
 
 
@@ -136,9 +139,12 @@ def build_gtfs(file:str):
     clean_stops.to_csv('stops.txt',index=False)
     station_distances = [distances[i] for i in station_indices]
     assert clean_stops['stop_id'].is_unique
+
+
     clean_stops['distance'] = station_distances
     rows = calculate_stop_times(running_time=running_time,station_distances=station_distances,clean_stops=clean_stops)
     # O tempo de chegada na estação é distância proporcional * tempo da viagem, arredondado, em segundos.
+    assert len(rows) == len(TRIPS) * len(clean_stops)   # 304
     with open("stop_times.txt", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["trip_id","arrival_time","departure_time","stop_id","stop_sequence"])
