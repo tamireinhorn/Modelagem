@@ -9,5 +9,6 @@ dependencies = [
     "geopandas>=1.1.4",
     "geopy>=2.5.0",
     "make-gtfs>=5.0.0",
+    "pdfplumber>=0.11.10",
     "pypdf>=6.14.2",
 ]
