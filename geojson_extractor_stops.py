@@ -100,13 +100,17 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
     rows = []    
     forward_ids = list(clean_stops['stop_id'])
     trip_distance = max(station_distances)
+    # O horário de chegada na estação é o distância proporcional do início da viagem * tempo de viagem + dwell time acumulado
     forward_arrivals = [round((distance/ trip_distance) * running_time) + max(0,index-1) * DWELL for index, distance in enumerate(station_distances)]
     rev_d = [trip_distance - x for x in reversed(station_distances)]
     reverse_arrivals = [round(distance / trip_distance * running_time) + max(0, index-1) * DWELL
                         for index, distance in enumerate(rev_d)]
     reverse_ids = forward_ids[::-1]
     clean_stops['time_to_arrival'] = forward_arrivals
+    # Para montar as viagens em si
     for trip_id, direction, departure in TRIPS:
+        # Com a partida em segundos, a gente precisa das chegadas, soma o começo da viagem com a demora até a estação.
+        # Aí a saída da estação tem o dwell se não for terminal.
         trip_start = to_sec(departure)
         ids = forward_ids if direction == 0 else reverse_ids
         offsets = forward_arrivals if direction == 0 else reverse_arrivals
@@ -128,6 +132,7 @@ def build_gtfs(file:str):
     stops_geometry_list = list(stops['geometry'])
     corrected_route, route_station_indices = adjust_route(gdf, stops_geometry_list)
     i_start, _ = min(route_station_indices), max(route_station_indices)
+    # Correção por que, possivelmente, i_start não é 0, pois pode-se ter pontos na rota anteriores a primeira estacao
     station_indices = [i - i_start for i in route_station_indices]
     # Agora sim, distancias
     distances = calculate_cumulative_distances(corrected_route)
