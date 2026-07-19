@@ -141,7 +141,7 @@ def build_gtfs(file:str):
     intermediate_stations = len(station_indices) - 2
     running_time = TOTAL_TRIP - intermediate_stations * DWELL # Por que não tem dwell time nos terminais. 
     clean_stops = assemble_stops_gpd(stops)
-    clean_stops.to_csv('stops.txt',index=False)
+    clean_stops.to_csv('out/stops.txt',index=False)
     station_distances = [distances[i] for i in station_indices]
     assert clean_stops['stop_id'].is_unique
 
@@ -150,7 +150,7 @@ def build_gtfs(file:str):
     rows = calculate_stop_times(running_time=running_time,station_distances=station_distances,clean_stops=clean_stops)
     # O tempo de chegada na estação é distância proporcional * tempo da viagem, arredondado, em segundos.
     assert len(rows) == len(TRIPS) * len(clean_stops)   # 304
-    with open("stop_times.txt", "w", newline="", encoding="utf-8") as f:
+    with open("out/stop_times.txt", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["trip_id","arrival_time","departure_time","stop_id","stop_sequence"])
         w.writerows(rows) 
