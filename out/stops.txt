@@ -1,9 +1,9 @@
 stop_name,stop_lat,stop_lon,location_type,stop_id
 Saracuruna,-22.6775412,-43.2468689,0,SAR
-Morabi,-22.658182,-43.2305356,0,MOR
+Morabi,-22.658182,-43.2305356,0,MBI
 Imbariê,-22.6421196,-43.2195736,0,IMB
-Manoel Belo,-22.6305051,-43.2104237,0,MAN
-Parada Angélica,-22.6207557,-43.2024058,0,PAR
+Manoel Belo,-22.6305051,-43.2104237,0,BEM
+Parada Angélica,-22.6207557,-43.2024058,0,PAG
 Piabetá,-22.6093734,-43.1795332,0,PIA
 Fragoso,-22.5886572,-43.1844268,0,FRA
-Vila Inhomirim,-22.5706387,-43.1848298,0,VIL
+Vila Inhomirim,-22.5706387,-43.1848298,0,VIN
