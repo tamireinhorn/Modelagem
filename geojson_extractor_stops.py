@@ -158,7 +158,7 @@ def assemble_stops_gpd(s: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     clean_stops['stop_lat'] = stops['geometry'].y
     clean_stops['stop_lon'] = stops['geometry'].x
     clean_stops['location_type'] = 0
-    clean_stops['stop_id'] = stops['name'].str.upper().str[:3]
+    clean_stops['stop_id'] = stops['name'].apply(lambda x: STOP_IDS[x])
     return clean_stops # Já serve pro stops.txt
 
 
