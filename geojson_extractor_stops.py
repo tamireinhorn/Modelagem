@@ -1,5 +1,3 @@
-
-
 import geopandas as gpd
 import pandas as pd
 from shapely.geometry import Point
@@ -150,50 +148,13 @@ HEADSIGN_DICT = {
     'Guapimirim': 'GUAPIMIRIM',
 }
 ROUTE_DICT = {
-    'Vila': 'SAR-VIN',
-    'Guapimirim': 'SAR-GIM'
+    'VILA': 'SAR-VIN',
+    'GUAPIMIRIM': 'SAR-GIM'
 }
 DWELL = 30
-TRIPS = [
-    ("TREM UV101_U", 0, "06:40"),
-    ("TREM UV103_U", 0, "08:40"),
-    ("TREM UV105_U", 0, "11:10"),
-    ("TREM UV107_U", 0, "13:50"),
-    ("TREM UV109_U", 0, "16:30"),
-    ("TREM UV111_U", 0, "19:40"),
-    ("TREM UV113_U", 0, "22:02"),
-    ("TREM UV102_U", 1, "04:45"),
-    ("TREM UV104_U", 1, "07:40"),
-    ("TREM UV106_U", 1, "09:45"),
-    ("TREM UV108_U", 1, "12:25"),
-    ("TREM UV110_U", 1, "15:05"),
-    ("TREM UV112_U", 1, "17:45"),
-    ("TREM UV114_U", 1, "20:40"),
-    ("TREM UV101_S", 0, "06:40"),
-    ("TREM UV103_S", 0, "08:45"),
-    ("TREM UV105_S", 0, "10:55"),
-    ("TREM UV107_S", 0, "14:08"),
-    ("TREM UV109_S", 0, "16:13"),
-    ("TREM UV111_S", 0, "18:53"),
-    ("TREM UV102_S", 1, "05:01"),
-    ("TREM UV104_S", 1, "07:42"),
-    ("TREM UV106_S", 1, "09:49"),
-    ("TREM UV108_S", 1, "11:50"),
-    ("TREM UV110_S", 1, "15:04"),
-    ("TREM UV112_S", 1, "17:38"),
-    ("TREM UV101_D", 0, "07:34"),
-    ("TREM UV103_D", 0, "10:08"),
-    ("TREM UV105_D", 0, "13:23"),
-    ("TREM UV107_D", 0, "15:10"),
-    ("TREM UV109_D", 0, "17:36"),
-    ("TREM UV111_D", 0, "20:06"),
-    ("TREM UV102_D", 1, "04:51"),
-    ("TREM UV104_D", 1, "09:05"),
-    ("TREM UV106_D", 1, "11:33"),
-    ("TREM UV108_D", 1, "14:14"),
-    ("TREM UV110_D", 1, "16:35"),
-    ("TREM UV112_D", 1, "18:34"),
-]
+
+
+TIMETABLE_PDF  = pdfplumber.open("Anexo 01.C_ Grade Horaria Operacional Inicial.pdf")
 def assemble_stops_gpd(s: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     new_df = s.copy(deep=True)
     stops = new_df[new_df['railway'] == 'stop']
@@ -226,9 +187,11 @@ def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
             new_rows['trip_headsign'] = new_rows['DESTINO'].apply(lambda x: HEADSIGN_DICT.get(x))
             new_rows['direction_id'] =  new_rows['PREFIXO'].apply(lambda x: int(x[-3:]) % 2)
             new_rows['route_id'] = route_id
+            new_rows['departure_time'] = new_rows['HORA DE PARTIDA']
+            new_rows['arrival_time'] = new_rows['HORA DE CHEGADA']
             df = pd.concat([df, new_rows],axis=0, ignore_index=True)
     df['direction_id'] = df['direction_id'].astype(int)
-    trips_df = df[['route_id', 'service_id', 'trip_id', 'trip_headsign', 'direction_id']]
+    trips_df = df[['route_id', 'service_id', 'trip_id', 'trip_headsign', 'direction_id', 'departure_time', 'arrival_time']]
     return trips_df
 
 def calculate_cumulative_distances(coords: list) -> list:
@@ -268,7 +231,7 @@ def adjust_route(gdf: gpd.GeoDataFrame, stops_geometry_list: list):
 
 
 
-def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[float], running_time: int) -> list:
+def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[float], running_time: int, trips_df: pd.DataFrame) -> list:
     rows = []    
     forward_ids = list(clean_stops['stop_id'])
     trip_distance = max(station_distances)
@@ -279,8 +242,10 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
                         for index, distance in enumerate(rev_d)]
     reverse_ids = forward_ids[::-1]
     clean_stops['time_to_arrival'] = forward_arrivals
+
     # Para montar as viagens em si
-    for trip_id, direction, departure in TRIPS:
+    for row in trips_df.itertuples(index=False):
+        trip_id, direction, departure = row.trip_id, row.direction_id, row.departure_time # type: ignore
         # Com a partida em segundos, a gente precisa das chegadas, soma o começo da viagem com a demora até a estação.
         # Aí a saída da estação tem o dwell se não for terminal.
         trip_start = to_sec(departure)
@@ -290,7 +255,7 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
             arr = to_hhmmss(trip_start + off)
             dep = arr if seq in (1, len(ids)) else to_hhmmss(trip_start + off + DWELL)
             rows.append((trip_id, arr, dep, stop_id, seq))
-    assert len(rows) == len(TRIPS) * len(clean_stops)   # 304
+    assert len(rows) == len(trips_df) * len(clean_stops)   # 304
     assert forward_arrivals[-1] == TOTAL_TRIP
     assert reverse_arrivals[-1] == TOTAL_TRIP
     return rows
@@ -319,9 +284,10 @@ def build_gtfs(file:str):
 
 
     clean_stops['distance'] = station_distances
-    rows = calculate_stop_times(running_time=running_time,station_distances=station_distances,clean_stops=clean_stops)
+    trips = extract_trips([10,17,24],TIMETABLE_PDF)
+    rows = calculate_stop_times(running_time=running_time,station_distances=station_distances,clean_stops=clean_stops,trips_df=trips)
     # O tempo de chegada na estação é distância proporcional * tempo da viagem, arredondado, em segundos.
-    assert len(rows) == len(TRIPS) * len(clean_stops)   # 304
+    assert len(rows) == len(trips) * len(clean_stops)   # 304
     with open("out/stop_times.txt", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["trip_id","arrival_time","departure_time","stop_id","stop_sequence"])
