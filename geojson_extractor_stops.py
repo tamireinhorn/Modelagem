@@ -4,6 +4,7 @@ from shapely.geometry import Point
 import geopy.distance
 import csv
 import pdfplumber
+from datetime import datetime
 from typing import TypedDict
 
 
@@ -12,7 +13,6 @@ class ServiceDict(TypedDict):
     id: str
 
 
-TOTAL_TRIP = 2760
 IDENTIFY_SERVICES_DICT : dict[str, ServiceDict]
 IDENTIFY_SERVICES_DICT = {
     'DIA ÚTIL': {'suffix': 'U', 'id': 'U__'},
@@ -189,9 +189,10 @@ def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
             new_rows['route_id'] = route_id
             new_rows['departure_time'] = new_rows['HORA DE PARTIDA']
             new_rows['arrival_time'] = new_rows['HORA DE CHEGADA']
+            new_rows['trip_duration']  = (new_rows['arrival_time'].apply(lambda x: datetime.strptime(x, '%H:%M')) - new_rows['departure_time'].apply(lambda x: datetime.strptime(x, '%H:%M'))).dt.total_seconds()
             df = pd.concat([df, new_rows],axis=0, ignore_index=True)
     df['direction_id'] = df['direction_id'].astype(int)
-    trips_df = df[['route_id', 'service_id', 'trip_id', 'trip_headsign', 'direction_id', 'departure_time', 'arrival_time']]
+    trips_df = df[['route_id', 'service_id', 'trip_id', 'trip_headsign', 'direction_id', 'departure_time', 'arrival_time', 'trip_duration']]
     return trips_df
 
 def calculate_cumulative_distances(coords: list) -> list:
@@ -235,6 +236,8 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
     rows = []    
     forward_ids = list(clean_stops['stop_id'])
     trip_distance = max(station_distances)
+    
+    assert pd.Series.nunique(trips_df['trip_duration']) == 1 # Restringe que isso só seja pra UM tipo de ramal/trem...
     # O horário de chegada na estação é o distância proporcional do início da viagem * tempo de viagem + dwell time acumulado
     forward_arrivals = [round((distance/ trip_distance) * running_time) + max(0,index-1) * DWELL for index, distance in enumerate(station_distances)]
     rev_d = [trip_distance - x for x in reversed(station_distances)]
@@ -256,8 +259,8 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
             dep = arr if seq in (1, len(ids)) else to_hhmmss(trip_start + off + DWELL)
             rows.append((trip_id, arr, dep, stop_id, seq))
     assert len(rows) == len(trips_df) * len(clean_stops)   # 304
-    assert forward_arrivals[-1] == TOTAL_TRIP
-    assert reverse_arrivals[-1] == TOTAL_TRIP
+    assert forward_arrivals[-1] == max(trips_df['trip_duration'])
+    assert reverse_arrivals[-1] == max(trips_df['trip_duration'])
     return rows
 
 
@@ -267,6 +270,7 @@ def build_gtfs(file:str):
     gdf = gpd.read_file(file)
     stops = gdf[gdf['railway'] == 'stop']
     stops_geometry_list = list(stops['geometry'])
+    trips = extract_trips([10,17,24],TIMETABLE_PDF)
     corrected_route, route_station_indices = adjust_route(gdf, stops_geometry_list)
     i_start, _ = min(route_station_indices), max(route_station_indices)
     # Correção por que, possivelmente, i_start não é 0, pois pode-se ter pontos na rota anteriores a primeira estacao
@@ -276,7 +280,7 @@ def build_gtfs(file:str):
     assert distances[station_indices[0]] == 0.0
     assert len(station_indices) == len(stops_geometry_list)
     intermediate_stations = len(station_indices) - 2
-    running_time = TOTAL_TRIP - intermediate_stations * DWELL # Por que não tem dwell time nos terminais. 
+    running_time = max(trips['trip_duration']) - intermediate_stations * DWELL # Por que não tem dwell time nos terminais. 
     clean_stops = assemble_stops_gpd(stops)
     clean_stops.to_csv('out/stops.txt',index=False)
     station_distances = [distances[i] for i in station_indices]
@@ -284,7 +288,7 @@ def build_gtfs(file:str):
 
 
     clean_stops['distance'] = station_distances
-    trips = extract_trips([10,17,24],TIMETABLE_PDF)
+
     rows = calculate_stop_times(running_time=running_time,station_distances=station_distances,clean_stops=clean_stops,trips_df=trips)
     # O tempo de chegada na estação é distância proporcional * tempo da viagem, arredondado, em segundos.
     assert len(rows) == len(trips) * len(clean_stops)   # 304
@@ -293,7 +297,7 @@ def build_gtfs(file:str):
         w.writerow(["trip_id","arrival_time","departure_time","stop_id","stop_sequence"])
         w.writerows(rows) 
 
-
+#TODO: Add shapes of routes.
 
 if __name__ == '__main__':
     build_gtfs('saracuruna_VI.geojson')
