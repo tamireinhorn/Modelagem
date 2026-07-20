@@ -1,10 +1,25 @@
 
 
 import geopandas as gpd
+import pandas as pd
 from shapely.geometry import Point
 import geopy.distance
 import csv
+import pdfplumber
+from typing import TypedDict
+
+
+class ServiceDict(TypedDict):
+    suffix: str
+    id: str
+
+
 TOTAL_TRIP = 2760
+IDENTIFY_SERVICES_DICT : dict[str, ServiceDict]
+IDENTIFY_SERVICES_DICT = {
+    'DIA ÚTIL': {'suffix': 'U', 'id': 'U__'},
+    'SÁBADO': {'suffix': 'S', 'id': '_S_'},
+    'DOMINGO': {'suffix': 'D', 'id': '__D'}}
 
 STOP_IDS = {
     # Tronco Central
@@ -107,6 +122,36 @@ STOP_IDS = {
     "Piabetá": "PIA",
     "Fragoso": "FRA",
     "Vila Inhomirim": "VIN",
+
+    # Ramal Guapimirim
+    'Guapimirim': 'GIM',
+    'Parada Bananal': 'PBN',
+    'Parada Modelo': 'PMD',
+    'Jardim Guapimirim': 'JGM',
+    'Parada Ideal': 'PDL',
+    'Citrolândia': 'CTL',
+    'Jororó': 'JRR',
+    'Jardim Nova Marília':'JNM',
+    'Magé': 'MGE',
+    'Iriri': 'IRI',
+    'Santa Guilhermina': 'SGL', # Not mapped in OSM. TODO.
+    'Suruí': 'SRI',
+    'Santa Dalila': 'SDL',
+    'Parque Estrela': 'PEL'
+
+}
+
+HEADSIGN_DICT = {
+    'VINII': 'VILA INHOMIRIM',
+    'SARII': 'SARACURUNA',
+    'Vila Inhomirim': 'VILA INHOMIRIM',
+    'Saracuruna': 'SARACURUNA',
+    'GUAII': 'GUAPIMIRIM',
+    'Guapimirim': 'GUAPIMIRIM',
+}
+ROUTE_DICT = {
+    'Vila': 'SAR-VIN',
+    'Guapimirim': 'SAR-GIM'
 }
 DWELL = 30
 TRIPS = [
@@ -161,6 +206,30 @@ def assemble_stops_gpd(s: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     clean_stops['stop_id'] = stops['name'].apply(lambda x: STOP_IDS[x])
     return clean_stops # Já serve pro stops.txt
 
+def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
+    columns = ['PREFIXO', 'ORIGEM', 'HORA DE PARTIDA', 'DESTINO', 'HORA DE CHEGADA', 'TIPO DE SERVIÇO']
+    df = pd.DataFrame(columns=columns)
+    for i in page_indices:
+        page = pdf.pages[i]
+        text = page.extract_text()
+        header = text.splitlines()[0]
+        service_text, route_text = map(lambda x: x.strip().upper(), header.split('-'))
+        service_dict = IDENTIFY_SERVICES_DICT[service_text]
+        suffix = service_dict['suffix']
+        service_id = service_dict['id']
+        route_id = ROUTE_DICT[route_text]
+        tables = page.extract_tables()
+        for t in tables:
+            new_rows = pd.DataFrame(t[1:],columns=columns)
+            new_rows['trip_id'] = new_rows['PREFIXO'].apply(lambda x: f'TREM {x}_{suffix}')
+            new_rows['service_id'] = service_id
+            new_rows['trip_headsign'] = new_rows['DESTINO'].apply(lambda x: HEADSIGN_DICT.get(x))
+            new_rows['direction_id'] =  new_rows['PREFIXO'].apply(lambda x: int(x[-3:]) % 2)
+            new_rows['route_id'] = route_id
+            df = pd.concat([df, new_rows],axis=0, ignore_index=True)
+    df['direction_id'] = df['direction_id'].astype(int)
+    trips_df = df[['route_id', 'service_id', 'trip_id', 'trip_headsign', 'direction_id']]
+    return trips_df
 
 def calculate_cumulative_distances(coords: list) -> list:
     distances = [0.0]
