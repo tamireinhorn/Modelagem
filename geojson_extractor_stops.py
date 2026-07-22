@@ -212,22 +212,25 @@ def to_sec(hhmm: str) -> int:
 def to_hhmmss(s) -> str:
     return f"{s//3600:02d}:{s%3600//60:02d}:{s%60:02d}"
 
-def adjust_route(gdf: gpd.GeoDataFrame, stops_geometry_list: list):
+def adjust_route(gdf: gpd.GeoDataFrame, stops_geometry_list: list, tol: int = 6):
     route = gdf[gdf['type'] == 'route']['geometry'][0] # Assumindo que rota de ida e rota de volta são iguais. 
-    # Aí vamos percorrendo a rota e achando as estações:
-    current_station_index = 0
-    route_station_indices = []
-    for i, c in enumerate(route.coords):
-        current_station = stops_geometry_list[current_station_index]
-        p = Point(c)
-        if p.equals_exact(current_station, tolerance=1e-5):
-            current_station_index+=1
-            route_station_indices.append(i)
-
-    # A rota deve ser do menor route station index até o maior, o resto é manobra e não nos serve.
-    i_start, i_finish = min(route_station_indices), max(route_station_indices)
+    # ATUAL: Elas podem ser espelhadas. In fact, deveriam ser. No ramal SAR-GIM, a rota 0 tem 2 pontos que a 1 não, elas nem espalhadas perfeitamente são.
+    # Por simplicidade, eu vou sempre usar o 0. Beleza.
+    lookup = {(round(lon, tol), round(lat, tol)): i
+              for i, (lon, lat) in enumerate(list(route.coords))}
+    found = []
+    for idx, geom in enumerate(stops_geometry_list):
+        key = (round(geom.x, tol), round(geom.y, tol))
+        if key in lookup: # Se a localização arredondada da estação está no dicionário, eu bati estação com ponto da rota.
+            found.append((lookup[key], idx)) # Aí coloco o índice da rota, índice da estação.
+    found.sort() # Ordenando pela ordem na rota em si.
+    # Então algo como [(3,0), (17,11)] me diz que o ponto 3 da rota é a estação 0. O ponto 17 é a estação 11.
+    route_station_indices = [i for i, _ in found]
+    stop_order = [idx for _, idx in found]
+    # Pra saber o índice de começo e fim da rota, como antes, temos:
+    i_start, i_finish = found[0][0], found[-1][0]
     corrected_route = route.coords[i_start:i_finish+1]
-    return corrected_route, route_station_indices
+    return corrected_route, route_station_indices, stop_order
 # Como esperamos que o trem pare DWELL segundos na estação, temos que corrigir os tempos.
 
 
@@ -238,6 +241,7 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
     trip_distance = max(station_distances)
     
     assert pd.Series.nunique(trips_df['trip_duration']) == 1 # Restringe que isso só seja pra UM tipo de ramal/trem...
+    # TODO: Guapimirim tem dois viagens 3 minutos mais longas nos dias úteis.
     # O horário de chegada na estação é o distância proporcional do início da viagem * tempo de viagem + dwell time acumulado
     forward_arrivals = [round((distance/ trip_distance) * running_time) + max(0,index-1) * DWELL for index, distance in enumerate(station_distances)]
     rev_d = [trip_distance - x for x in reversed(station_distances)]
@@ -266,12 +270,12 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
 
 
 
-def build_gtfs(file:str):
+def build_gtfs(file:str, timetable_pages: list[int]):
     gdf = gpd.read_file(file)
     stops = gdf[gdf['railway'] == 'stop']
     stops_geometry_list = list(stops['geometry'])
-    trips = extract_trips([10,17,24],TIMETABLE_PDF)
-    corrected_route, route_station_indices = adjust_route(gdf, stops_geometry_list)
+    trips = extract_trips(timetable_pages,TIMETABLE_PDF)
+    corrected_route, route_station_indices, stop_order = adjust_route(gdf, stops_geometry_list)
     i_start, _ = min(route_station_indices), max(route_station_indices)
     # Correção por que, possivelmente, i_start não é 0, pois pode-se ter pontos na rota anteriores a primeira estacao
     station_indices = [i - i_start for i in route_station_indices]
@@ -280,6 +284,16 @@ def build_gtfs(file:str):
     assert distances[station_indices[0]] == 0.0
     assert len(station_indices) == len(stops_geometry_list)
     intermediate_stations = len(station_indices) - 2
+    #TODO: Se você restringir running time dessa forma, você só pode ter um ramal/tipo de viagem de mesma duração.
+    # O ideal era isso ser vetorial?
+    # Running time é a duração da jornada - o tempo parado nas estações não terminais.
+    # Se você fosse, digamos, fazer todos os ramais de uma vez, o que não sei se é recomendado, você teria que ter algo como:
+    # trips[duração daquele ramal ( e aí talvez já sejam multiplas opções a colapsar)] - intermediate stations do ramal * DWELL (assumindo mesmo dwell)
+    # Como trips constroi um data frame que já tem route id, talvez seja possível. 
+    # Note-se que eu montei na mão meu routes.txt, o que é uma questão. Eu diria que uma rota é um ramal, porque os expressos são colocados do mesmo jeitão.
+    # O problema é, em adjust route, você assume UM geojson (do ramal específico), e aí ajusta de acordo. Qual o problema em só appendar aos arquivos txt?
+    # Serviços paradores e expressos? safoda eles.
+
     running_time = max(trips['trip_duration']) - intermediate_stations * DWELL # Por que não tem dwell time nos terminais. 
     clean_stops = assemble_stops_gpd(stops)
     clean_stops.to_csv('out/stops.txt',index=False)
@@ -300,6 +314,7 @@ def build_gtfs(file:str):
 #TODO: Add shapes of routes.
 
 if __name__ == '__main__':
-    build_gtfs('saracuruna_VI.geojson')
+    build_gtfs('saracuruna_VI.geojson', [10, 17, 24])
+
 
 
