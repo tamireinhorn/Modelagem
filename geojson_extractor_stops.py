@@ -246,8 +246,9 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
     trip_distance = max(station_distances)
     intermediate_stations = len(station_distances) - 2 # Todas as estações exceto 2 terminais.
     rev_d = [trip_distance - x for x in reversed(station_distances)]
-    def calculate_arrivals(trip_duration: float, station_distances: list[float]):
+    def calculate_arrivals(trip_id: str, trip_duration: float, station_distances: list[float]):
         running_time =  trip_duration - (DWELL * intermediate_stations) # Tempo de viagem é o total - o tempo parado nas estações intermediárias
+        assert running_time > 0, f'{trip_id}: percurso menor que dwell acumulado'
         return [round((station_distance/ trip_distance) * running_time) + max(0,index-1) * DWELL for index, station_distance in enumerate(station_distances)]
 
     # Para montar as viagens em si
@@ -257,7 +258,7 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
         # Aí a saída da estação tem o dwell se não for terminal.
         trip_start = to_sec(departure)
         ids = forward_ids if direction == 0 else reverse_ids
-        offsets = calculate_arrivals(trip_duration, station_distances if direction == 0 else rev_d)
+        offsets = calculate_arrivals(trip_id, trip_duration, station_distances if direction == 0 else rev_d)
         assert offsets[-1] == trip_duration, 'A última chegada deve coincidir com o final da viagem.'
         for seq, (stop_id, off) in enumerate(zip(ids, offsets), start=1):
             arr = to_hhmmss(trip_start + off)
