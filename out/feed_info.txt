@@ -1,2 +1,2 @@
 feed_publisher_name,feed_publisher_url,feed_lang,feed_start_date,feed_end_date,feed_version,feed_contact_url
-Tamir Einhorn Salem,https://tamirritando.substack.com,pt-BR,20260719,20270719,2026-07-19-vi-01,https://tamirritando.substack.com
+Tamir Einhorn Salem,https://tamirritando.substack.com,pt-BR,20260701,20270701,2026-07-19-vi-01,https://tamirritando.substack.com
