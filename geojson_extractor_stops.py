@@ -184,6 +184,7 @@ def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
         tables = page.extract_tables()
         for t in tables:
             new_rows = pd.DataFrame(t[1:],columns=columns)
+            assert (new_rows['TIPO DE SERVIÇO'].str.upper() == 'PARADOR').all(), f'{route_id}: serviço não-parador exige lista de paradas própria — não implementado'
             new_rows['trip_id'] = new_rows['PREFIXO'].apply(lambda x: f'TREM {x}_{suffix}')
             new_rows['service_id'] = service_id
             new_rows['trip_headsign'] = new_rows['DESTINO'].apply(lambda x: HEADSIGN_DICT.get(x))
@@ -191,6 +192,7 @@ def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
             new_rows['route_id'] = route_id
             new_rows['departure_time'] = new_rows['HORA DE PARTIDA']
             new_rows['arrival_time'] = new_rows['HORA DE CHEGADA']
+            new_rows['shape_id'] = ''
             new_rows['trip_duration']  = (new_rows['arrival_time'].apply(lambda x: datetime.strptime(x, '%H:%M')) - new_rows['departure_time'].apply(lambda x: datetime.strptime(x, '%H:%M'))).dt.total_seconds()
             df = pd.concat([df, new_rows],axis=0, ignore_index=True)
     df['direction_id'] = df['direction_id'].astype(int)
@@ -242,7 +244,18 @@ def adjust_route(gdf: gpd.GeoDataFrame, tol: int = 6):
     return corrected_route, route_station_indices, stop_order
 # Como esperamos que o trem pare DWELL segundos na estação, temos que corrigir os tempos.
 
-
+def build_shape_rows(ramal_ref, corrected_route, distances):
+    total = distances[-1]
+    n = len(corrected_route)
+    rows = []
+    fwd = f"SHP_{ramal_ref}_0"
+    rev = f"SHP_{ramal_ref}_1"
+    for i, (lon, lat) in enumerate(corrected_route):
+        rows.append((fwd, lat, lon, i + 1, round(distances[i], 1)))
+    for i, (lon, lat) in enumerate(reversed(corrected_route)):
+        d = total - distances[n - 1 - i]
+        rows.append((rev, lat, lon, i + 1, round(d, 1)))
+    return rows
 
 def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[float], trips_df: pd.DataFrame) -> list:
     rows = []    
@@ -280,8 +293,9 @@ def build_gtfs(file:str, timetable_pages: list[int]):
     stops = gdf[gdf['railway'] == 'stop']
     stops_geometry_list = list(stops['geometry'])
     trips = extract_trips(timetable_pages,TIMETABLE_PDF)
-    trips[['route_id','service_id','trip_id','trip_headsign','direction_id']].to_csv('out/trips.txt', index=False)
+    trips[['route_id','service_id','trip_id','trip_headsign','direction_id', 'shape_id']].to_csv('out/trips.txt', index=False)
     corrected_route, route_station_indices, stop_order = adjust_route(gdf)
+
     i_start, _ = min(route_station_indices), max(route_station_indices)
     # Correção por que, possivelmente, i_start não é 0, pois pode-se ter pontos na rota anteriores a primeira estacao
     station_indices = [i - i_start for i in route_station_indices]
