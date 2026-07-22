@@ -263,7 +263,7 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
             arr = to_hhmmss(trip_start + off)
             dep = arr if seq in (1, len(ids)) else to_hhmmss(trip_start + off + DWELL)
             rows.append((trip_id, arr, dep, stop_id, seq))
-    assert len(rows) == len(trips_df) * len(clean_stops)   # 304
+    assert len(rows) == len(trips_df) * len(clean_stops), 'Devemos ter tantos stop times quanto a matriz de viagens * a matriz de paradas'   # 304
     assert forward_arrivals[-1] == max(trips_df['trip_duration'])
     assert reverse_arrivals[-1] == max(trips_df['trip_duration'])
     return rows
@@ -282,7 +282,7 @@ def build_gtfs(file:str, timetable_pages: list[int]):
     station_indices = [i - i_start for i in route_station_indices]
     # Agora sim, distancias
     distances = calculate_cumulative_distances(corrected_route)
-    assert distances[station_indices[0]] == 0.0
+    assert distances[station_indices[0]] == 0.0, 'A distância acumulada no começo deve ser 0.'
     assert len(station_indices) == len(stops_geometry_list)
     intermediate_stations = len(station_indices) - 2
     #TODO: Se você restringir running time dessa forma, você só pode ter um ramal/tipo de viagem de mesma duração.
