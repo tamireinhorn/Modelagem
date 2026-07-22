@@ -230,6 +230,7 @@ def adjust_route(gdf: gpd.GeoDataFrame, stops_geometry_list: list, tol: int = 6)
     # Pra saber o índice de começo e fim da rota, como antes, temos:
     i_start, i_finish = found[0][0], found[-1][0]
     corrected_route = route.coords[i_start:i_finish+1]
+    assert len(found) == len(stops_geometry_list), f"De {len(stops_geometry_list)} estações foram encontradas {len(found)}"
     return corrected_route, route_station_indices, stop_order
 # Como esperamos que o trem pare DWELL segundos na estação, temos que corrigir os tempos.
 
