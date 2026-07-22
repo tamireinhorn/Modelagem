@@ -8129,49 +8129,6 @@
     {
       "type": "Feature",
       "properties": {
-        "@id": "node/6753993422",
-        "name": "Saracuruna",
-        "public_transport": "stop_position",
-        "railway": "stop",
-        "train": "yes",
-        "@relations": [
-          {
-            "role": "stop",
-            "rel": 9963673,
-            "reltags": {
-              "colour": "#96333B",
-              "from": "Guapimirim",
-              "interval": "40",
-              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
-              "name": "Linha Guapimirim: Guapimirim → Saracuruna",
-              "network": "SuperVia",
-              "network:wikidata": "Q1125591",
-              "network:wikipedia": "en:SuperVia",
-              "opening_hours": "Mo-Su 04:50-21:00",
-              "operator": "SuperVia",
-              "public_transport:version": "2",
-              "ref": "SAR-GIM",
-              "route": "train",
-              "service": "commuter",
-              "to": "Saracuruna",
-              "type": "route",
-              "wikidata": "Q10318688"
-            }
-          }
-        ]
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -43.2467615,
-          -22.6776694
-        ]
-      },
-      "id": "node/6753993422"
-    },
-    {
-      "type": "Feature",
-      "properties": {
         "@id": "node/7808813710",
         "railway": "level_crossing"
       },
