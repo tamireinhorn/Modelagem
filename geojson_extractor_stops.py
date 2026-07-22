@@ -140,12 +140,12 @@ STOP_IDS = {
 }
 
 HEADSIGN_DICT = {
-    'VINII': 'VILA INHOMIRIM',
-    'SARII': 'SARACURUNA',
-    'Vila Inhomirim': 'VILA INHOMIRIM',
-    'Saracuruna': 'SARACURUNA',
-    'GUAII': 'GUAPIMIRIM',
-    'Guapimirim': 'GUAPIMIRIM',
+    'VINII': 'Vila Inhomirim',
+    'SARII': 'Saracuruna',
+    'Vila Inhomirim': 'Vila Inhomirim',
+    'Saracuruna': 'Saracuruna',
+    'GUAII': 'Guapimirim',
+    'Guapimirim': 'Guapimirim',
 }
 ROUTE_DICT = {
     'VILA': 'SAR-VIN',
@@ -155,6 +155,8 @@ DWELL = 30
 
 
 TIMETABLE_PDF  = pdfplumber.open("Anexo 01.C_ Grade Horaria Operacional Inicial.pdf")
+
+
 def assemble_stops_gpd(s: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     new_df = s.copy(deep=True)
     stops = new_df[new_df['railway'] == 'stop']
@@ -195,6 +197,7 @@ def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
     trips_df = df[['route_id', 'service_id', 'trip_id', 'trip_headsign', 'direction_id', 'departure_time', 'arrival_time', 'trip_duration']]
     return trips_df
 
+
 def calculate_cumulative_distances(coords: list) -> list:
     distances = [0.0]
     for i in range(1, len(coords)):
@@ -209,8 +212,10 @@ def to_sec(hhmm: str) -> int:
     h, m = hhmm.split(":")
     return int(h) * 3600 + int(m) * 60
 
+
 def to_hhmmss(s) -> str:
     return f"{s//3600:02d}:{s%3600//60:02d}:{s%60:02d}"
+
 
 def adjust_route(gdf: gpd.GeoDataFrame, tol: int = 6):
     route = gdf[gdf['type'] == 'route']['geometry'][0] # Assumindo que rota de ida e rota de volta são iguais.
@@ -275,6 +280,7 @@ def build_gtfs(file:str, timetable_pages: list[int]):
     stops = gdf[gdf['railway'] == 'stop']
     stops_geometry_list = list(stops['geometry'])
     trips = extract_trips(timetable_pages,TIMETABLE_PDF)
+    trips[['route_id','service_id','trip_id','trip_headsign','direction_id']].to_csv('out/trips.txt', index=False)
     corrected_route, route_station_indices, stop_order = adjust_route(gdf)
     i_start, _ = min(route_station_indices), max(route_station_indices)
     # Correção por que, possivelmente, i_start não é 0, pois pode-se ter pontos na rota anteriores a primeira estacao
@@ -283,15 +289,6 @@ def build_gtfs(file:str, timetable_pages: list[int]):
     distances = calculate_cumulative_distances(corrected_route)
     assert distances[station_indices[0]] == 0.0, 'A distância acumulada no começo deve ser 0.'
     assert len(station_indices) == len(stops_geometry_list)
-    #TODO: Se você restringir running time dessa forma, você só pode ter um ramal/tipo de viagem de mesma duração.
-    # O ideal era isso ser vetorial?
-    # Running time é a duração da jornada - o tempo parado nas estações não terminais.
-    # Se você fosse, digamos, fazer todos os ramais de uma vez, o que não sei se é recomendado, você teria que ter algo como:
-    # trips[duração daquele ramal ( e aí talvez já sejam multiplas opções a colapsar)] - intermediate stations do ramal * DWELL (assumindo mesmo dwell)
-    # Como trips constroi um data frame que já tem route id, talvez seja possível. 
-    # Note-se que eu montei na mão meu routes.txt, o que é uma questão. Eu diria que uma rota é um ramal, porque os expressos são colocados do mesmo jeitão.
-    # O problema é, em adjust route, você assume UM geojson (do ramal específico), e aí ajusta de acordo. Qual o problema em só appendar aos arquivos txt?
-    # Serviços paradores e expressos? safoda eles.
     clean_stops = assemble_stops_gpd(stops)
     clean_stops.to_csv('out/stops.txt',index=False)
     station_distances = [distances[i] for i in station_indices]
@@ -311,7 +308,7 @@ def build_gtfs(file:str, timetable_pages: list[int]):
 #TODO: Add shapes of routes.
 
 if __name__ == '__main__':
-    build_gtfs('SAR_GIM.geojson', [11, 18, 25])
+    build_gtfs('SAR_VIN.geojson', [10, 17, 24])
 
 
 
