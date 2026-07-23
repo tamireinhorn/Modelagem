@@ -166,7 +166,7 @@ DWELL = 30
 TIMETABLE_PDF  = pdfplumber.open("Anexo 01.C_ Grade Horaria Operacional Inicial.pdf")
 
 
-def assemble_stops_gpd(s: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+def assemble_stops_gpd(s: gpd.GeoDataFrame, stop_order: list[int]) -> gpd.GeoDataFrame:
     new_df = s.copy(deep=True)
     stops = new_df[new_df['railway'] == 'stop']
     stops.reset_index(drop=True,inplace=True)
@@ -176,7 +176,7 @@ def assemble_stops_gpd(s: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     clean_stops['stop_lon'] = stops['geometry'].x
     clean_stops['location_type'] = 0
     clean_stops['stop_id'] = stops['name'].apply(lambda x: STOP_IDS[x])
-    return clean_stops # Já serve pro stops.txt
+    return clean_stops.iloc[stop_order].reset_index(drop=True)
 
 def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
     columns = ['PREFIXO', 'ORIGEM', 'HORA DE PARTIDA', 'DESTINO', 'HORA DE CHEGADA', 'TIPO DE SERVIÇO']
@@ -302,8 +302,6 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
 def build_gtfs(file:str, timetable_pages: list[int], route_id: str):
     
     gdf = gpd.read_file(file)
-    stops = gdf[gdf['railway'] == 'stop']
-    stops_geometry_list = list(stops['geometry'])
     trips = extract_trips(timetable_pages,TIMETABLE_PDF)
     trips[['route_id','service_id','trip_id','trip_headsign','direction_id', 'shape_id']].to_csv('out/trips.txt', index=False)
     corrected_route, route_station_indices, stop_order = adjust_route(gdf)
@@ -314,8 +312,9 @@ def build_gtfs(file:str, timetable_pages: list[int], route_id: str):
     # Agora sim, distancias
     distances = calculate_cumulative_distances(corrected_route)
     assert distances[station_indices[0]] == 0.0, 'A distância acumulada no começo deve ser 0.'
-    assert len(station_indices) == len(stops_geometry_list)
-    clean_stops = assemble_stops_gpd(stops)
+
+    clean_stops = assemble_stops_gpd(gdf, stop_order)
+    assert len(station_indices) == len(clean_stops)
     clean_stops.to_csv('out/stops.txt',index=False)
     station_distances = [distances[i] for i in station_indices]
     shape_rows = build_shape_rows(route_id, corrected_route, distances)
@@ -337,12 +336,12 @@ def build_gtfs(file:str, timetable_pages: list[int], route_id: str):
         w.writerow(["trip_id","arrival_time","departure_time","stop_id","stop_sequence"])
         w.writerows(rows) 
 
-#TODO: Add shapes of routes.
 
 if __name__ == '__main__':
-    route_id = 'SAR-VIN'
+    route_id = 'SAR-GIM'
     ramal = RAMAIS_DICT[route_id]
     build_gtfs(ramal['geojson_path'], ramal['pdf_pages'], route_id)
 
 
 
+#tar -a -c -f output.zip *  
