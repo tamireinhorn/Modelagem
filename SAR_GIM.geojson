@@ -2,13 +2,13 @@
   "type": "FeatureCollection",
   "generator": "overpass-turbo",
   "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
-  "timestamp": "2026-07-20T08:14:02Z",
+  "timestamp": "2026-07-23T22:29:49Z",
   "features": [
     {
       "type": "Feature",
       "properties": {
         "@id": "relation/1604427",
-        "colour": "#96333B",
+        "colour": "#FFD000",
         "from": "Saracuruna",
         "interval": "40",
         "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -1321,7 +1321,7 @@
       "type": "Feature",
       "properties": {
         "@id": "relation/9963673",
-        "colour": "#96333B",
+        "colour": "#FFD000",
         "from": "Guapimirim",
         "interval": "40",
         "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -2657,7 +2657,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -2680,7 +2680,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -2761,7 +2761,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -2833,7 +2833,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -2856,7 +2856,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -2907,7 +2907,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -2984,7 +2984,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3007,7 +3007,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3080,7 +3080,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3103,7 +3103,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3157,7 +3157,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3180,7 +3180,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3258,7 +3258,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3281,7 +3281,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3338,7 +3338,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3361,7 +3361,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3417,7 +3417,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3440,7 +3440,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3494,7 +3494,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3517,7 +3517,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3573,7 +3573,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3596,7 +3596,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3650,7 +3650,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3673,7 +3673,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3755,7 +3755,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3778,7 +3778,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3862,7 +3862,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -3885,7 +3885,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4327,7 +4327,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4350,7 +4350,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4472,7 +4472,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4495,7 +4495,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4563,7 +4563,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4586,7 +4586,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4642,7 +4642,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4665,7 +4665,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4719,7 +4719,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4742,7 +4742,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4816,7 +4816,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4839,7 +4839,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4895,7 +4895,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4918,7 +4918,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4974,7 +4974,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -4997,7 +4997,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5053,7 +5053,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5076,7 +5076,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5130,7 +5130,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5153,7 +5153,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5211,7 +5211,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5234,7 +5234,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5400,7 +5400,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5423,7 +5423,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5507,7 +5507,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5530,7 +5530,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5584,7 +5584,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5607,7 +5607,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5727,7 +5727,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5750,7 +5750,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5806,7 +5806,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5829,7 +5829,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5883,7 +5883,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -5906,7 +5906,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6016,7 +6016,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6039,7 +6039,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6147,7 +6147,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6170,7 +6170,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6227,7 +6227,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6250,7 +6250,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6306,7 +6306,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6329,7 +6329,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6383,7 +6383,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6406,7 +6406,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6471,7 +6471,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6494,7 +6494,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6545,7 +6545,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6568,7 +6568,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6697,7 +6697,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6720,7 +6720,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6770,7 +6770,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6793,7 +6793,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6889,7 +6889,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6912,7 +6912,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6964,7 +6964,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -6987,7 +6987,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -7037,7 +7037,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -7060,7 +7060,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -7134,7 +7134,7 @@
             "role": "",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -7157,7 +7157,7 @@
             "role": "",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -7500,7 +7500,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -7523,7 +7523,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -7749,7 +7749,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -7772,7 +7772,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -7850,7 +7850,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -7873,7 +7873,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8096,7 +8096,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8129,6 +8129,49 @@
     {
       "type": "Feature",
       "properties": {
+        "@id": "node/6753993422",
+        "name": "Saracuruna",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 9963673,
+            "reltags": {
+              "colour": "#FFD000",
+              "from": "Guapimirim",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Guapimirim: Guapimirim → Saracuruna",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-GIM",
+              "route": "train",
+              "service": "commuter",
+              "to": "Saracuruna",
+              "type": "route",
+              "wikidata": "Q10318688"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2467615,
+          -22.6776694
+        ]
+      },
+      "id": "node/6753993422"
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "@id": "node/7808813710",
         "railway": "level_crossing"
       },
@@ -8153,7 +8196,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8176,7 +8219,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8297,7 +8340,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8320,7 +8363,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8409,6 +8452,77 @@
         ]
       },
       "id": "node/7784284281"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13980588831",
+        "name": "Parada Santa Guilhermina",
+        "network": "SuperVia",
+        "network:wikidata": "Q1125591",
+        "operator": "SuperVia",
+        "public_transport": "train_station",
+        "railway": "station",
+        "train": "yes",
+        "wikidata": "Q10276037",
+        "wikipedia": "pt:Parada Santa Guilhermina",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 1604427,
+            "reltags": {
+              "colour": "#FFD000",
+              "from": "Saracuruna",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Guapimirim: Saracuruna→ Guapimirim",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-GIM",
+              "route": "train",
+              "service": "commuter",
+              "to": "Guapimirim",
+              "type": "route",
+              "wikidata": "Q10318688"
+            }
+          },
+          {
+            "role": "stop",
+            "rel": 9963673,
+            "reltags": {
+              "colour": "#FFD000",
+              "from": "Guapimirim",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Guapimirim: Guapimirim → Saracuruna",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-GIM",
+              "route": "train",
+              "service": "commuter",
+              "to": "Saracuruna",
+              "type": "route",
+              "wikidata": "Q10318688"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.0927576,
+          -22.6656758
+        ]
+      },
+      "id": "node/13980588831"
     },
     {
       "type": "Feature",
@@ -8533,7 +8647,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8556,7 +8670,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8646,7 +8760,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8669,7 +8783,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8759,7 +8873,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8782,7 +8896,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8857,7 +8971,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8880,7 +8994,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8925,7 +9039,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -8948,7 +9062,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -9008,7 +9122,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -9031,7 +9145,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -9106,7 +9220,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -9129,7 +9243,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -9237,7 +9351,7 @@
             "role": "stop",
             "rel": 1604427,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Saracuruna",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
@@ -9260,7 +9374,7 @@
             "role": "stop",
             "rel": 9963673,
             "reltags": {
-              "colour": "#96333B",
+              "colour": "#FFD000",
               "from": "Guapimirim",
               "interval": "40",
               "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
