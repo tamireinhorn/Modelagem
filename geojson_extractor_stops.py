@@ -298,7 +298,6 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
 
 
 
-
 def build_gtfs(file:str, timetable_pages: list[int], route_id: str):
     
     gdf = gpd.read_file(file)
@@ -353,3 +352,5 @@ if __name__ == '__main__':
     pd.read_csv('out/stops.txt').drop_duplicates('stop_id').to_csv('out/stops.txt', index=False)
 
 #tar -a -c -f output.zip *  
+
+#TODO: Demais ramais. Limpar OSM com as cores, a correção que fiz no GEOJSON pra ter o saracuruna certo em SAR-GIM e adicionar a parada de Santa Guilhermina em SAR-GIM.
