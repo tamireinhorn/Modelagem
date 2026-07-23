@@ -6,7 +6,7 @@ import csv
 import pdfplumber
 from datetime import datetime
 from typing import TypedDict
-
+import os
 
 class ServiceDict(TypedDict):
     suffix: str
@@ -303,7 +303,7 @@ def build_gtfs(file:str, timetable_pages: list[int], route_id: str):
     
     gdf = gpd.read_file(file)
     trips = extract_trips(timetable_pages,TIMETABLE_PDF)
-    trips[['route_id','service_id','trip_id','trip_headsign','direction_id', 'shape_id']].to_csv('out/trips.txt', index=False)
+    trips[['route_id','service_id','trip_id','trip_headsign','direction_id', 'shape_id']].to_csv('out/trips.txt', mode='a', header= not os.path.exists('out/trips.txt'),index=False)
     corrected_route, route_station_indices, stop_order = adjust_route(gdf)
 
     i_start, _ = min(route_station_indices), max(route_station_indices)
@@ -315,12 +315,15 @@ def build_gtfs(file:str, timetable_pages: list[int], route_id: str):
 
     clean_stops = assemble_stops_gpd(gdf, stop_order)
     assert len(station_indices) == len(clean_stops)
-    clean_stops.to_csv('out/stops.txt',index=False)
+    clean_stops.to_csv('out/stops.txt',mode='a',header=not os.path.exists('out/stops.txt'),index=False)
     station_distances = [distances[i] for i in station_indices]
     shape_rows = build_shape_rows(route_id, corrected_route, distances)
-    with open("out/shapes.txt", "w", newline="", encoding="utf-8") as f:
+    shape_path = "out/shapes.txt"
+    write_header = not os.path.exists(shape_path)
+    with open(shape_path, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["shape_id","shape_pt_lat","shape_pt_lon","shape_pt_sequence","shape_dist_traveled"])
+        if write_header:
+            w.writerow(["shape_id","shape_pt_lat","shape_pt_lon","shape_pt_sequence","shape_dist_traveled"])
         w.writerows(shape_rows) 
 
     assert clean_stops['stop_id'].is_unique
@@ -331,16 +334,21 @@ def build_gtfs(file:str, timetable_pages: list[int], route_id: str):
     rows = calculate_stop_times(station_distances=station_distances,clean_stops=clean_stops,trips_df=trips)
     # O tempo de chegada na estação é distância proporcional * tempo da viagem, arredondado, em segundos.
     assert len(rows) == len(trips) * len(clean_stops)   # 304
-    with open("out/stop_times.txt", "w", newline="", encoding="utf-8") as f:
+    stop_times_path = 'out/stop_times.txt'
+    write_header = not os.path.exists(stop_times_path)
+    with open(stop_times_path, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["trip_id","arrival_time","departure_time","stop_id","stop_sequence"])
+        if write_header: 
+            w.writerow(["trip_id","arrival_time","departure_time","stop_id","stop_sequence"])
         w.writerows(rows) 
 
 
 if __name__ == '__main__':
-    route_id = 'SAR-GIM'
-    ramal = RAMAIS_DICT[route_id]
-    build_gtfs(ramal['geojson_path'], ramal['pdf_pages'], route_id)
+    for f in ['trips.txt','stops.txt','shapes.txt','stop_times.txt']:
+        if os.path.exists(f'out/{f}'): 
+            os.remove(f'out/{f}')
+    for route_id, route_dict in RAMAIS_DICT.items():
+        build_gtfs(route_dict['geojson_path'], route_dict['pdf_pages'], route_id)
 
 
 
