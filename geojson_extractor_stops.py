@@ -19,7 +19,8 @@ class RamalDict(TypedDict):
 
 RAMAIS_DICT: dict[str, RamalDict] = {
     'SAR-VIN': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24]},
-    'SAR-GIM': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25]}
+    'SAR-GIM': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25]},
+    'CBL-SAR': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22]}
 }
 IDENTIFY_SERVICES_DICT : dict[str, ServiceDict]
 IDENTIFY_SERVICES_DICT = {
@@ -154,10 +155,13 @@ HEADSIGN_DICT = {
     'Saracuruna': 'Saracuruna',
     'GUAII': 'Guapimirim',
     'Guapimirim': 'Guapimirim',
+    'DPOII': 'Central do Brasil'
 }
 ROUTE_DICT = {
     'VILA': 'SAR-VIN',
-    'GUAPIMIRIM': 'SAR-GIM'
+    'GUAPIMIRIM': 'SAR-GIM',
+    'SARACURUNA': 'CBL-SAR'
+
 }
 DWELL = 30
 
@@ -177,6 +181,7 @@ def assemble_stops_gpd(s: gpd.GeoDataFrame, stop_order: list[int]) -> gpd.GeoDat
     clean_stops['location_type'] = 0
     clean_stops['stop_id'] = stops['name'].apply(lambda x: STOP_IDS[x])
     return clean_stops.iloc[stop_order].reset_index(drop=True)
+
 
 def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
     columns = ['PREFIXO', 'ORIGEM', 'HORA DE PARTIDA', 'DESTINO', 'HORA DE CHEGADA', 'TIPO DE SERVIÇO']
