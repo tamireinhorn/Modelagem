@@ -74,6 +74,7 @@ def to_hhmmss(s: int) -> str:
 
 def adjust_route(gdf: gpd.GeoDataFrame, tol: int = 6) -> tuple[list[tuple[float, float]], list[int], list[int]]:
     route: LineString = gdf[gdf['type'] == 'route']['geometry'][0] # Assumindo que rota de ida e rota de volta são iguais.
+    missing_keys = []
     stops = gdf[gdf['railway'] == 'stop'].reset_index(drop=True)
     # ATUAL: Elas podem ser espelhadas. In fact, deveriam ser. No ramal SAR-GIM, a rota 0 tem 2 pontos que a 1 não, elas nem espalhadas perfeitamente são.
     # Por simplicidade, eu vou sempre usar o 0. Beleza.
@@ -85,7 +86,7 @@ def adjust_route(gdf: gpd.GeoDataFrame, tol: int = 6) -> tuple[list[tuple[float,
         if key in lookup: # Se a localização arredondada da estação está no dicionário, eu bati estação com ponto da rota.
             found.append((lookup[key], idx)) # Aí coloco o índice da rota, índice da estação.
         else:
-            print(key)
+            missing_keys.append((idx, key))
     found.sort() # Ordenando pela ordem na rota em si.
     # Então algo como [(3,0), (17,11)] me diz que o ponto 3 da rota é a estação 0. O ponto 17 é a estação 11.
     route_station_indices = [i for i, _ in found]
@@ -93,7 +94,8 @@ def adjust_route(gdf: gpd.GeoDataFrame, tol: int = 6) -> tuple[list[tuple[float,
     # Pra saber o índice de começo e fim da rota, como antes, temos:
     i_start, i_finish = found[0][0], found[-1][0]
     corrected_route = route.coords[i_start:i_finish+1]
-    assert len(found) == len(stops), f"De {len(stops)} estações foram encontradas {len(found)}"
+    expected = stops['name'].nunique() # Nomes das estações devem ser únicos pra verificar. Evita ramais que tem duas vezes Saracuruna como parada, uma pra ida outra pra volta.
+    assert len(found) == expected, f"De {expected} estações foram encontradas {len(found)}"
     return corrected_route, route_station_indices, stop_order
 # Como esperamos que o trem pare DWELL segundos na estação, temos que corrigir os tempos.
 
@@ -197,4 +199,4 @@ if __name__ == '__main__':
 
 #tar -a -c -f output.zip *  
 
-#TODO: Demais ramais. Limpar OSM com as cores, a correção que fiz no GEOJSON pra ter o saracuruna certo em SAR-GIM e adicionar a parada de Santa Guilhermina em SAR-GIM.
+#TODO: Demais ramais. L a correção que fiz no GEOJSON pra ter o saracuruna certo em SAR-GIM 
