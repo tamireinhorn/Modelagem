@@ -12,7 +12,7 @@ class RamalDict(TypedDict):
 
 
 RAMAIS_DICT: dict[str, RamalDict] = {
-    'SAR-VIN': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24]},
+    #'SAR-VIN': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24]},
     'SAR-GIM': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25]},
    # 'CBL-SAR': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22]}
 }
@@ -135,7 +135,7 @@ STOP_IDS = {
     'Jardim Nova Marília':'JNM',
     'Magé': 'MGE',
     'Iriri': 'IRI',
-    'Santa Guilhermina': 'SGL', # Not mapped in OSM. TODO.
+    'Parada Santa Guilhermina': 'SGL',
     'Suruí': 'SRI',
     'Santa Dalila': 'SDL',
     'Parque Estrela': 'PEL'
