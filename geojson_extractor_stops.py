@@ -350,6 +350,6 @@ if __name__ == '__main__':
     for route_id, route_dict in RAMAIS_DICT.items():
         build_gtfs(route_dict['geojson_path'], route_dict['pdf_pages'], route_id)
 
-
+    pd.read_csv('out/stops.txt').drop_duplicates('stop_id').to_csv('out/stops.txt', index=False)
 
 #tar -a -c -f output.zip *  
