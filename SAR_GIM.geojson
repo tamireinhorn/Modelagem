@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "generator": "overpass-turbo",
   "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
-  "timestamp": "2026-07-23T22:29:49Z",
+  "timestamp": "2026-07-23T23:19:21Z",
   "features": [
     {
       "type": "Feature",
@@ -772,6 +772,10 @@
           [
             -43.0924996,
             -22.6654872
+          ],
+          [
+            -43.0927081,
+            -22.6656955
           ],
           [
             -43.0928159,
@@ -1889,6 +1893,10 @@
           [
             -43.0928159,
             -22.6658032
+          ],
+          [
+            -43.0927081,
+            -22.6656955
           ],
           [
             -43.0924996,
@@ -5676,6 +5684,10 @@
             -22.6658032
           ],
           [
+            -43.0927081,
+            -22.6656955
+          ],
+          [
             -43.0924996,
             -22.6654872
           ],
@@ -8456,15 +8468,14 @@
     {
       "type": "Feature",
       "properties": {
-        "@id": "node/13980588831",
+        "@id": "node/5913831124",
         "name": "Parada Santa Guilhermina",
-        "network": "SuperVia",
-        "network:wikidata": "Q1125591",
-        "operator": "SuperVia",
-        "public_transport": "train_station",
-        "railway": "station",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "railway:ref": "STG",
         "train": "yes",
         "wikidata": "Q10276037",
+        "wikimedia_commons": "Category:Estação Parada Santa Guilhermina",
         "wikipedia": "pt:Parada Santa Guilhermina",
         "@relations": [
           {
@@ -8518,8 +8529,79 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -43.0927576,
-          -22.6656758
+          -43.0927081,
+          -22.6656955
+        ]
+      },
+      "id": "node/5913831124"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13980588831",
+        "name": "Parada Santa Guilhermina",
+        "network": "SuperVia",
+        "network:wikidata": "Q1125591",
+        "operator": "SuperVia",
+        "public_transport": "train_station",
+        "railway": "station",
+        "train": "yes",
+        "wikidata": "Q10276037",
+        "wikipedia": "pt:Parada Santa Guilhermina",
+        "@relations": [
+          {
+            "role": "platform",
+            "rel": 1604427,
+            "reltags": {
+              "colour": "#FFD000",
+              "from": "Saracuruna",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Guapimirim: Saracuruna→ Guapimirim",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-GIM",
+              "route": "train",
+              "service": "commuter",
+              "to": "Guapimirim",
+              "type": "route",
+              "wikidata": "Q10318688"
+            }
+          },
+          {
+            "role": "platform",
+            "rel": 9963673,
+            "reltags": {
+              "colour": "#FFD000",
+              "from": "Guapimirim",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Guapimirim: Guapimirim → Saracuruna",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "SAR-GIM",
+              "route": "train",
+              "service": "commuter",
+              "to": "Saracuruna",
+              "type": "route",
+              "wikidata": "Q10318688"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.0927365,
+          -22.6656859
         ]
       },
       "id": "node/13980588831"
