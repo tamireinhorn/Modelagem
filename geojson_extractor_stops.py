@@ -1,6 +1,6 @@
 import geopandas as gpd
 import pandas as pd
-from shapely.geometry import Point
+from shapely.geometry import LineString
 import geopy.distance
 import csv
 import pdfplumber
@@ -12,7 +12,15 @@ class ServiceDict(TypedDict):
     suffix: str
     id: str
 
+class RamalDict(TypedDict):
+    geojson_path: str
+    pdf_pages: list[int]
 
+
+RAMAIS_DICT: dict[str, RamalDict] = {
+    'SAR-VIN': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24]},
+    'SAR-GIM': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25]}
+}
 IDENTIFY_SERVICES_DICT : dict[str, ServiceDict]
 IDENTIFY_SERVICES_DICT = {
     'DIA ÚTIL': {'suffix': 'U', 'id': 'U__'},
@@ -154,6 +162,7 @@ ROUTE_DICT = {
 DWELL = 30
 
 
+
 TIMETABLE_PDF  = pdfplumber.open("Anexo 01.C_ Grade Horaria Operacional Inicial.pdf")
 
 
@@ -192,11 +201,11 @@ def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
             new_rows['route_id'] = route_id
             new_rows['departure_time'] = new_rows['HORA DE PARTIDA']
             new_rows['arrival_time'] = new_rows['HORA DE CHEGADA']
-            new_rows['shape_id'] = ''
+            new_rows['shape_id'] = new_rows['direction_id'].apply(lambda d: f'SHP_{route_id}_{d}')
             new_rows['trip_duration']  = (new_rows['arrival_time'].apply(lambda x: datetime.strptime(x, '%H:%M')) - new_rows['departure_time'].apply(lambda x: datetime.strptime(x, '%H:%M'))).dt.total_seconds()
             df = pd.concat([df, new_rows],axis=0, ignore_index=True)
     df['direction_id'] = df['direction_id'].astype(int)
-    trips_df = df[['route_id', 'service_id', 'trip_id', 'trip_headsign', 'direction_id', 'departure_time', 'arrival_time', 'trip_duration']]
+    trips_df = df[['route_id', 'service_id', 'trip_id', 'trip_headsign', 'direction_id', 'departure_time', 'arrival_time', 'trip_duration', 'shape_id']]
     return trips_df
 
 
@@ -215,12 +224,12 @@ def to_sec(hhmm: str) -> int:
     return int(h) * 3600 + int(m) * 60
 
 
-def to_hhmmss(s) -> str:
+def to_hhmmss(s: int) -> str:
     return f"{s//3600:02d}:{s%3600//60:02d}:{s%60:02d}"
 
 
-def adjust_route(gdf: gpd.GeoDataFrame, tol: int = 6):
-    route = gdf[gdf['type'] == 'route']['geometry'][0] # Assumindo que rota de ida e rota de volta são iguais.
+def adjust_route(gdf: gpd.GeoDataFrame, tol: int = 6) -> tuple[list[tuple[float, float]], list[int], list[int]]:
+    route: LineString = gdf[gdf['type'] == 'route']['geometry'][0] # Assumindo que rota de ida e rota de volta são iguais.
     stops = gdf[gdf['railway'] == 'stop'].reset_index(drop=True)
     # ATUAL: Elas podem ser espelhadas. In fact, deveriam ser. No ramal SAR-GIM, a rota 0 tem 2 pontos que a 1 não, elas nem espalhadas perfeitamente são.
     # Por simplicidade, eu vou sempre usar o 0. Beleza.
@@ -244,18 +253,20 @@ def adjust_route(gdf: gpd.GeoDataFrame, tol: int = 6):
     return corrected_route, route_station_indices, stop_order
 # Como esperamos que o trem pare DWELL segundos na estação, temos que corrigir os tempos.
 
-def build_shape_rows(ramal_ref, corrected_route, distances):
+
+def build_shape_rows(route_id: str, corrected_route: list[tuple[float, float]], distances: list) -> list:
     total = distances[-1]
     n = len(corrected_route)
     rows = []
-    fwd = f"SHP_{ramal_ref}_0"
-    rev = f"SHP_{ramal_ref}_1"
+    fwd = f"SHP_{route_id}_0"
+    rev = f"SHP_{route_id}_1"
     for i, (lon, lat) in enumerate(corrected_route):
         rows.append((fwd, lat, lon, i + 1, round(distances[i], 1)))
     for i, (lon, lat) in enumerate(reversed(corrected_route)):
         d = total - distances[n - 1 - i]
         rows.append((rev, lat, lon, i + 1, round(d, 1)))
     return rows
+
 
 def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[float], trips_df: pd.DataFrame) -> list:
     rows = []    
@@ -288,7 +299,8 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
 
 
 
-def build_gtfs(file:str, timetable_pages: list[int]):
+def build_gtfs(file:str, timetable_pages: list[int], route_id: str):
+    
     gdf = gpd.read_file(file)
     stops = gdf[gdf['railway'] == 'stop']
     stops_geometry_list = list(stops['geometry'])
@@ -306,6 +318,12 @@ def build_gtfs(file:str, timetable_pages: list[int]):
     clean_stops = assemble_stops_gpd(stops)
     clean_stops.to_csv('out/stops.txt',index=False)
     station_distances = [distances[i] for i in station_indices]
+    shape_rows = build_shape_rows(route_id, corrected_route, distances)
+    with open("out/shapes.txt", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["shape_id","shape_pt_lat","shape_pt_lon","shape_pt_sequence","shape_dist_traveled"])
+        w.writerows(shape_rows) 
+
     assert clean_stops['stop_id'].is_unique
 
 
@@ -322,7 +340,9 @@ def build_gtfs(file:str, timetable_pages: list[int]):
 #TODO: Add shapes of routes.
 
 if __name__ == '__main__':
-    build_gtfs('SAR_VIN.geojson', [10, 17, 24])
+    route_id = 'SAR-VIN'
+    ramal = RAMAIS_DICT[route_id]
+    build_gtfs(ramal['geojson_path'], ramal['pdf_pages'], route_id)
 
 
 
