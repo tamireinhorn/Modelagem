@@ -1,13 +1,23 @@
-import geopandas as gpd
-import pandas as pd
-from shapely.geometry import LineString
-import geopy.distance
-import csv
-import pdfplumber
-from datetime import datetime
 
 import os
-from src.constants import TIMETABLE_PDF, STOP_IDS, IDENTIFY_SERVICES_DICT, RAMAIS_DICT, ROUTE_DICT, HEADSIGN_DICT, DWELL
+from datetime import datetime
+
+import geopandas as gpd
+import geopy.distance
+import pandas as pd
+import pdfplumber
+from shapely.geometry import LineString
+
+from src.constants import (
+    DWELL,
+    HEADSIGN_DICT,
+    IDENTIFY_SERVICES_DICT,
+    RAMAIS_DICT,
+    ROUTE_DICT,
+    STOP_IDS,
+    TIMETABLE_PDF,
+)
+
 
 def assemble_stops_gpd(s: gpd.GeoDataFrame, stop_order: list[int]) -> gpd.GeoDataFrame:
     new_df = s.copy(deep=True)
