@@ -219,7 +219,7 @@ route_dict.get('route_ids_to_consider'),end_stop_id=route_dict.get('end_stop_id'
         shape_dfs.append(shape)
         trips_dfs.append(trips)
     trips_master_df = pd.concat(trips_dfs)
-    write_df_to_txt(trips,'out/trips.txt', ['route_id','service_id','trip_id','trip_headsign','direction_id','shape_id'])
+    write_df_to_txt(trips_master_df,'out/trips.txt', ['route_id','service_id','trip_id','trip_headsign','direction_id','shape_id'])
     shapes_master_df = pd.concat(shape_dfs)
     write_df_to_txt(shapes_master_df, 'out/shapes.txt',['shape_id','shape_pt_lat','shape_pt_lon','shape_pt_sequence','shape_dist_traveled'])
     stop_times_master_df = pd.concat(stop_times_dfs)
@@ -232,8 +232,3 @@ route_dict.get('route_ids_to_consider'),end_stop_id=route_dict.get('end_stop_id'
 
 #tar -a -c -f output.zip *  
 
-#TODO: Demais ramais. Agora tem que lidar com ramais que tem troncos e coisas do gênero, tipo Saracuruna.
-# Saracuruna, no timetable, tem tanto CBL -> SAR, CBL -> GRM, GRM -> SAR (esse ultimo so dia util)
-# No OSM, como deveria ser, esse ramal é tratado como sendo, sempre, CBL -> GRM, GRM -> SAR. Então você vai ter que pensar
-# Quando você tem uma viagem CBL -> SAR, você tem que pegar dois pedaços do OSM. Você vai ter que, manualmente, achar e fundir essas rotas?
-# Então, a ideia é, um ramal pode ter uma multiplicidade de rotas que eu vou levar em conta.
