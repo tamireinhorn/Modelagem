@@ -172,15 +172,38 @@ def build_gtfs(file:str, timetable_pages: list[int], route_id: str) -> tuple[gpd
     assert len(stop_times_df) == len(trips) * len(clean_stops)   # 304
     return clean_stops, shape_df, trips, stop_times_df
 
+
+def write_df_to_txt(df: pd.DataFrame | gpd.GeoDataFrame, file_path: str, desired_columns: list[str]):
+    df = df[desired_columns]
+    df.to_csv(file_path, index=False)
+
+
 if __name__ == '__main__':
+    stops_dfs = []
+    shape_dfs= []
+    stop_times_dfs = []
+    trips_dfs = []
     for f in ['trips.txt','stops.txt','shapes.txt','stop_times.txt']:
         if os.path.exists(f'out/{f}'): 
             os.remove(f'out/{f}')
     for route_id, route_dict in RAMAIS_DICT.items():
         stops, shape, trips, stop_times = build_gtfs(route_dict['geojson_path'], route_dict['pdf_pages'], route_id)
+        stops_dfs.append(stops)
+        stop_times_dfs.append(stop_times)
+        shape_dfs.append(shape)
+        trips_dfs.append(trips)
+    trips_master_df = pd.concat(trips_dfs)
+    write_df_to_txt(trips,'out/trips.txt', ['route_id','service_id','trip_id','trip_headsign','direction_id','shape_id'])
+    shapes_master_df = pd.concat(shape_dfs)
+    write_df_to_txt(shapes_master_df, 'out/shapes.txt',['shape_id','shape_pt_lat','shape_pt_lon','shape_pt_sequence','shape_dist_traveled'])
+    stop_times_master_df = pd.concat(stop_times_dfs)
+    write_df_to_txt(stop_times_master_df, 'out/stop_times.txt', ['trip_id','arrival_time','departure_time','stop_id','stop_sequence'])
+    stops_master_df = pd.concat(stops_dfs)
+    # Clean up duplicate stops shared by routes
+    stops_master_df = stops_master_df.drop_duplicates('stop_id')
+    write_df_to_txt(stops_master_df, 'out/stops.txt',['stop_name','stop_lat','stop_lon','location_type','stop_id'])
 
-    pd.read_csv('out/stops.txt').drop_duplicates('stop_id').to_csv('out/stops.txt', index=False)
 
 #tar -a -c -f output.zip *  
 
-#TODO: Demais ramais. L a correção que fiz no GEOJSON pra ter o saracuruna certo em SAR-GIM 
+#TODO: Demais ramais. 
