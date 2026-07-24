@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "generator": "overpass-turbo",
   "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
-  "timestamp": "2026-07-23T23:42:51Z",
+  "timestamp": "2026-07-24T02:38:21Z",
   "features": [
     {
       "type": "Feature",
@@ -16020,7 +16020,7 @@
       "type": "Feature",
       "properties": {
         "@id": "node/5457472821",
-        "name": "São Cristovão",
+        "name": "São Cristóvão",
         "public_transport": "stop_position",
         "railway": "stop",
         "train": "yes",
@@ -16064,7 +16064,7 @@
       "type": "Feature",
       "properties": {
         "@id": "node/6754240789",
-        "name": "São Cristovão",
+        "name": "São Cristóvão",
         "public_transport": "stop_position",
         "railway": "stop",
         "train": "yes",
