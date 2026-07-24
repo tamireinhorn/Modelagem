@@ -1,4 +1,4 @@
 "route_id","agency_id","route_short_name","route_long_name","route_type","route_color","route_text_color"
-"SAR-VIN","1","SAR-VIN","Saracuruna-Vila Inhomirim","2","D1AA00","000000"
-"SAR-GIM","1","SAR-GIM","Saracuruna-Guapimirim","2","FFD000","000000"
-"CBL-SAR","1","CBL-SAR","Central do Brasil-Saracuruna","2","FA8835","000000"
+"VIN-SAR","1","VIN-SAR","Vila Inhomirim-Saracuruna","2","D1AA00","000000"
+"GIM-SAR","1","GIM-SAR","Guapimirim-Saracuruna","2","FFD000","000000"
+"SAR-CBL","1","SAR-CBL","Saracuruna-Central do Brasil","2","FA8835","000000"
