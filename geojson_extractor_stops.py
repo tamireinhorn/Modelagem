@@ -1,5 +1,3 @@
-
-import os
 from datetime import datetime
 
 import geopandas as gpd
@@ -7,6 +5,7 @@ import geopy.distance
 import pandas as pd
 import pdfplumber
 from shapely.geometry import LineString
+from shapely.ops import linemerge
 
 from constants import (
     DWELL,
@@ -50,7 +49,7 @@ def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
             assert (new_rows['TIPO DE SERVIÇO'].str.upper() == 'PARADOR').all(), f'{route_id}: serviço não-parador exige lista de paradas própria — não implementado'
             new_rows['trip_id'] = new_rows['PREFIXO'].apply(lambda x: f'TREM {x}_{suffix}')
             new_rows['service_id'] = service_id
-            new_rows['trip_headsign'] = new_rows['DESTINO'].apply(lambda x: HEADSIGN_DICT.get(x))
+            new_rows['trip_headsign'] = new_rows['DESTINO'].apply(lambda x: HEADSIGN_DICT[x])
             new_rows['direction_id'] =  new_rows['PREFIXO'].apply(lambda x: int(x[-3:]) % 2)
             new_rows['route_id'] = route_id
             new_rows['departure_time'] = new_rows['HORA DE PARTIDA']
@@ -59,7 +58,8 @@ def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
             new_rows['trip_duration']  = (new_rows['arrival_time'].apply(lambda x: datetime.strptime(x, '%H:%M')) - new_rows['departure_time'].apply(lambda x: datetime.strptime(x, '%H:%M'))).dt.total_seconds()
             df = pd.concat([df, new_rows],axis=0, ignore_index=True)
     df['direction_id'] = df['direction_id'].astype(int)
-    trips_df = df[['route_id', 'service_id', 'trip_id', 'trip_headsign', 'direction_id', 'departure_time', 'arrival_time', 'trip_duration', 'shape_id']]
+    trips_df = df
+    assert all(trips_df['trip_headsign']), 'Toda viagem tem que ter headsign'
     return trips_df
 
 
@@ -82,8 +82,11 @@ def to_hhmmss(s: int) -> str:
     return f"{s//3600:02d}:{s%3600//60:02d}:{s%60:02d}"
 
 
-def adjust_route(gdf: gpd.GeoDataFrame, tol: int = 6) -> tuple[list[tuple[float, float]], list[int], list[int]]:
-    route: LineString = gdf[gdf['type'] == 'route']['geometry'][0] # Assumindo que rota de ida e rota de volta são iguais.
+def adjust_route(gdf: gpd.GeoDataFrame,geojson_ids_to_consider: list[int], tol: int = 6,  expected_end_stop_id: str | None = None) -> tuple[list[tuple[float, float]], list[int], list[int]]:
+    ids_to_consider = [f'relation/{i}' for i in geojson_ids_to_consider]
+    routes: LineString = gdf[(gdf['type'] == 'route') & (gdf['id'].isin(ids_to_consider))]['geometry']
+    route = linemerge(list(routes))
+    assert type(route) == LineString
     missing_keys = []
     stops = gdf[gdf['railway'] == 'stop'].reset_index(drop=True)
     # ATUAL: Elas podem ser espelhadas. In fact, deveriam ser. No ramal SAR-GIM, a rota 0 tem 2 pontos que a 1 não, elas nem espalhadas perfeitamente são.
@@ -106,6 +109,16 @@ def adjust_route(gdf: gpd.GeoDataFrame, tol: int = 6) -> tuple[list[tuple[float,
     corrected_route = route.coords[i_start:i_finish+1]
     expected = stops['name'].nunique() # Nomes das estações devem ser únicos pra verificar. Evita ramais que tem duas vezes Saracuruna como parada, uma pra ida outra pra volta.
     assert len(found) == expected, f"De {expected} estações foram encontradas {len(found)}"
+    last_stop_id = STOP_IDS[stops.loc[stop_order[-1], 'name']]
+    if last_stop_id != expected_end_stop_id:
+        first_stop_id = STOP_IDS[stops.loc[stop_order[0], 'name']]
+        assert first_stop_id == expected_end_stop_id, \
+            f'{expected_end_stop_id} não é ponta da rota ({first_stop_id}, {last_stop_id})'
+        corrected_route = corrected_route[::-1]
+        n = len(corrected_route)
+        route_station_indices = [n - 1 - (i - i_start) for i in reversed(route_station_indices)]
+        stop_order = stop_order[::-1]
+        i_start = 0
     return corrected_route, route_station_indices, stop_order
 # Como esperamos que o trem pare DWELL segundos na estação, temos que corrigir os tempos.
 
@@ -156,12 +169,12 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
 
 
 
-def build_gtfs(file:str, timetable_pages: list[int], route_id: str, geojson_ids_to_consider: list[int] | None) -> tuple[gpd.GeoDataFrame,gpd.GeoDataFrame,pd.DataFrame,gpd.GeoDataFrame]:
+def build_gtfs(file:str, timetable_pages: list[int], route_id: str, geojson_ids_to_consider: list[int], end_stop_id: str | None) -> tuple[gpd.GeoDataFrame,gpd.GeoDataFrame,pd.DataFrame,gpd.GeoDataFrame]:
     
     gdf = gpd.read_file(file)
     trips = extract_trips(timetable_pages,TIMETABLE_PDF)
-    #trips[['route_id','service_id','trip_id','trip_headsign','direction_id', 'shape_id']].to_csv('out/trips.txt', mode='a', header= not os.path.exists('out/trips.txt'),index=False)
-    corrected_route, route_station_indices, stop_order = adjust_route(gdf)
+    
+    corrected_route, route_station_indices, stop_order = adjust_route(gdf,geojson_ids_to_consider=geojson_ids_to_consider,expected_end_stop_id=end_stop_id)
 
     i_start, _ = min(route_station_indices), max(route_station_indices)
     # Correção por que, possivelmente, i_start não é 0, pois pode-se ter pontos na rota anteriores a primeira estacao
@@ -180,7 +193,12 @@ def build_gtfs(file:str, timetable_pages: list[int], route_id: str, geojson_ids_
     stop_times_df = calculate_stop_times(station_distances=station_distances,clean_stops=clean_stops,trips_df=trips)
     # O tempo de chegada na estação é distância proporcional * tempo da viagem, arredondado, em segundos.
     assert len(stop_times_df) == len(trips) * len(clean_stops)   # 304
+    par = trips[trips['direction_id'] == 0].iloc[0]
+    assert STOP_IDS[par['DESTINO']] == clean_stops['stop_id'].iloc[-1], \
+        'rota orientada ao contrário do sentido 0'
+
     return clean_stops, shape_df, trips, stop_times_df
+
 
 
 def write_df_to_txt(df: pd.DataFrame | gpd.GeoDataFrame, file_path: str, desired_columns: list[str]):
@@ -195,7 +213,7 @@ if __name__ == '__main__':
     trips_dfs = []
     for route_id, route_dict in RAMAIS_DICT.items():
         stops, shape, trips, stop_times = build_gtfs(route_dict['geojson_path'], route_dict['pdf_pages'], route_id,
-route_dict.get('route_ids_to_consider'))
+route_dict.get('route_ids_to_consider'),end_stop_id=route_dict.get('end_stop_id'))
         stops_dfs.append(stops)
         stop_times_dfs.append(stop_times)
         shape_dfs.append(shape)

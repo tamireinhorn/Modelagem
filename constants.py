@@ -1,6 +1,6 @@
 
 import pdfplumber
-from typing import TypedDict, NotRequired
+from typing import TypedDict
 
 class ServiceDict(TypedDict):
     suffix: str
@@ -9,13 +9,14 @@ class ServiceDict(TypedDict):
 class RamalDict(TypedDict):
     geojson_path: str
     pdf_pages: list[int]
-    route_ids_to_consider: NotRequired[list[int]]
+    end_stop_id: str
+    route_ids_to_consider: list[int]
 
-
+# Ramais são pensados como sendo sempre em direção ao centro, por pendularidade, mesmo que o nome não reflita isso no momento.
 RAMAIS_DICT: dict[str, RamalDict] = {
-    #'SAR-VIN': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24]},
-    #'SAR-GIM': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25]},
-    'CBL-SAR': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'route_ids_to_consider': [1306884, 6018221]}
+    'SAR-VIN': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24], 'end_stop_id':'SAR', 'route_ids_to_consider': [9963644]},
+    #'SAR-GIM': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25], 'end_stop_id':'SAR', 'route_ids_to_consider':[9963673]},
+    #'CBL-SAR': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'end_stop_id':'CBL', 'route_ids_to_consider': [1306884, 6018221]}
 }
 IDENTIFY_SERVICES_DICT : dict[str, ServiceDict]
 IDENTIFY_SERVICES_DICT = {
@@ -151,7 +152,8 @@ HEADSIGN_DICT = {
     'Saracuruna': 'Saracuruna',
     'GUAII': 'Guapimirim',
     'Guapimirim': 'Guapimirim',
-    'DPOII': 'Central do Brasil'
+    'DPOII': 'Central do Brasil',
+    'Central do Brasil': 'Central do Brasil'
 }
 ROUTE_DICT = {
     'VILA': 'SAR-VIN',
