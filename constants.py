@@ -13,9 +13,9 @@ class RamalDict(TypedDict):
 
 
 RAMAIS_DICT: dict[str, RamalDict] = {
-    'SAR-VIN': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24]},
-    'SAR-GIM': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25]},
-    #'CBL-SAR': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'route_ids_to_consider': [1306884,6018221]}
+    #'SAR-VIN': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24]},
+    #'SAR-GIM': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25]},
+    'CBL-SAR': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'route_ids_to_consider': [1306884, 6018221]}
 }
 IDENTIFY_SERVICES_DICT : dict[str, ServiceDict]
 IDENTIFY_SERVICES_DICT = {
@@ -106,7 +106,7 @@ STOP_IDS = {
     "Olaria": "OLA",
     "Penha": "PEN",
     "Penha Circular": "PCR",
-    "Braz de Pina": "BPA",
+    "Brás de Pina": "BPA",
     "Cordovil": "COR",
     "Parada de Lucas": "LUC",
     "Vigário Geral": "VGL",
@@ -114,6 +114,7 @@ STOP_IDS = {
     "Gramacho": "GRM",
     "Campos Elíseos": "CEL",
     "Jardim Primavera": "JPR",
+    'Corte Oito': 'CTO',
     "Saracuruna": "SAR",
 
     # Ramal Vila Inhomirim
