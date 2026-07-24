@@ -206,4 +206,8 @@ if __name__ == '__main__':
 
 #tar -a -c -f output.zip *  
 
-#TODO: Demais ramais. 
+#TODO: Demais ramais. Agora tem que lidar com ramais que tem troncos e coisas do gênero, tipo Saracuruna.
+# Saracuruna, no timetable, tem tanto CBL -> SAR, CBL -> GRM, GRM -> SAR (esse ultimo so dia util)
+# No OSM, como deveria ser, esse ramal é tratado como sendo, sempre, CBL -> GRM, GRM -> SAR. Então você vai ter que pensar
+# Quando você tem uma viagem CBL -> SAR, você tem que pegar dois pedaços do OSM. Você vai ter que, manualmente, achar e fundir essas rotas?
+# Então, a ideia é, um ramal pode ter uma multiplicidade de rotas que eu vou levar em conta.
