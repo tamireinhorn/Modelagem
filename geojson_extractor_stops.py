@@ -8,7 +8,7 @@ import pandas as pd
 import pdfplumber
 from shapely.geometry import LineString
 
-from src.constants import (
+from constants import (
     DWELL,
     HEADSIGN_DICT,
     IDENTIFY_SERVICES_DICT,
