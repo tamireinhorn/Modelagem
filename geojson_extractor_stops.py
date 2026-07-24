@@ -156,7 +156,7 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
 
 
 
-def build_gtfs(file:str, timetable_pages: list[int], route_id: str) -> tuple[gpd.GeoDataFrame,gpd.GeoDataFrame,pd.DataFrame,gpd.GeoDataFrame]:
+def build_gtfs(file:str, timetable_pages: list[int], route_id: str, geojson_ids_to_consider: list[int] | None) -> tuple[gpd.GeoDataFrame,gpd.GeoDataFrame,pd.DataFrame,gpd.GeoDataFrame]:
     
     gdf = gpd.read_file(file)
     trips = extract_trips(timetable_pages,TIMETABLE_PDF)
@@ -193,11 +193,9 @@ if __name__ == '__main__':
     shape_dfs= []
     stop_times_dfs = []
     trips_dfs = []
-    for f in ['trips.txt','stops.txt','shapes.txt','stop_times.txt']:
-        if os.path.exists(f'out/{f}'): 
-            os.remove(f'out/{f}')
     for route_id, route_dict in RAMAIS_DICT.items():
-        stops, shape, trips, stop_times = build_gtfs(route_dict['geojson_path'], route_dict['pdf_pages'], route_id)
+        stops, shape, trips, stop_times = build_gtfs(route_dict['geojson_path'], route_dict['pdf_pages'], route_id,
+route_dict.get('route_ids_to_consider'))
         stops_dfs.append(stops)
         stop_times_dfs.append(stop_times)
         shape_dfs.append(shape)

@@ -1,6 +1,6 @@
 
 import pdfplumber
-from typing import TypedDict
+from typing import TypedDict, NotRequired
 
 class ServiceDict(TypedDict):
     suffix: str
@@ -9,12 +9,13 @@ class ServiceDict(TypedDict):
 class RamalDict(TypedDict):
     geojson_path: str
     pdf_pages: list[int]
+    route_ids_to_consider: NotRequired[list[int]]
 
 
 RAMAIS_DICT: dict[str, RamalDict] = {
     'SAR-VIN': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24]},
     'SAR-GIM': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25]},
-    'CBL-SAR': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22]}
+    #'CBL-SAR': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'route_ids_to_consider': [1306884,6018221]}
 }
 IDENTIFY_SERVICES_DICT : dict[str, ServiceDict]
 IDENTIFY_SERVICES_DICT = {
