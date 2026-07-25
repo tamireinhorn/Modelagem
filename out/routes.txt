@@ -2,3 +2,4 @@
 "VIN-SAR","1","VIN-SAR","Vila Inhomirim-Saracuruna","2","D1AA00","000000"
 "GIM-SAR","1","GIM-SAR","Guapimirim-Saracuruna","2","FFD000","000000"
 "SAR-CBL","1","SAR-CBL","Saracuruna-Central do Brasil","2","FA8835","000000"
+"BRX-CBL","1","brx-CBL","Belford Roxo-Central do Brasil","2","660066","FFFFFF"
