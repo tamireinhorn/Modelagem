@@ -1,3 +1,4 @@
+from asttokens.util import is_expr
 from datetime import datetime
 
 import geopandas as gpd
@@ -15,6 +16,7 @@ from constants import (
     ROUTE_DICT,
     STOP_IDS,
     TIMETABLE_PDF,
+    EXPRESSO_STOPS
 )
 
 
@@ -46,7 +48,7 @@ def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
         tables = page.extract_tables()
         for t in tables:
             new_rows = pd.DataFrame(t[1:],columns=columns)
-            assert (new_rows['TIPO DE SERVIÇO'].str.upper() == 'PARADOR').all(), f'{route_id}: serviço não-parador exige lista de paradas própria — não implementado'
+            #assert (new_rows['TIPO DE SERVIÇO'].str.upper() == 'PARADOR').all(), f'{route_id}: serviço não-parador exige lista de paradas própria — não implementado'
             new_rows['trip_id'] = new_rows['PREFIXO'].apply(lambda x: f'TREM {x}_{suffix}')
             new_rows['service_id'] = service_id
             new_rows['trip_headsign'] = new_rows['DESTINO'].apply(lambda x: HEADSIGN_DICT[x])
@@ -56,10 +58,12 @@ def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
             new_rows['arrival_time'] = new_rows['HORA DE CHEGADA']
             new_rows['shape_id'] = new_rows['direction_id'].apply(lambda d: f'SHP_{route_id}_{d}')
             new_rows['trip_duration']  = (new_rows['arrival_time'].apply(lambda x: datetime.strptime(x, '%H:%M')) - new_rows['departure_time'].apply(lambda x: datetime.strptime(x, '%H:%M'))).dt.total_seconds()
+            new_rows['express'] = new_rows['TIPO DE SERVIÇO'].apply(lambda d: d.upper()) == 'EXPRESSO'
             df = pd.concat([df, new_rows],axis=0, ignore_index=True)
     df['direction_id'] = df['direction_id'].astype(int)
     trips_df = df
     assert all(trips_df['trip_headsign']), 'Toda viagem tem que ter headsign'
+    assert trips_df.route_id.nunique() == 1, 'Tenho que só operar um route id aqui.'
     return trips_df
 
 
@@ -89,8 +93,6 @@ def adjust_route(gdf: gpd.GeoDataFrame,geojson_ids_to_consider: list[int], tol: 
     assert type(route) == LineString
     missing_keys = []
     stops = gdf[gdf['railway'] == 'stop'].reset_index(drop=True)
-    # ATUAL: Elas podem ser espelhadas. In fact, deveriam ser. No ramal SAR-GIM, a rota 0 tem 2 pontos que a 1 não, elas nem espalhadas perfeitamente são.
-    # Por simplicidade, eu vou sempre usar o 0. Beleza.
     lookup = {(round(lon, tol), round(lat, tol)): i
               for i, (lon, lat) in enumerate(list(route.coords))}
     found = []
@@ -143,27 +145,41 @@ def calculate_stop_times(clean_stops: gpd.GeoDataFrame, station_distances: list[
     forward_ids = list(clean_stops['stop_id'])
     reverse_ids = forward_ids[::-1]
     trip_distance = max(station_distances)
-    intermediate_stations = len(station_distances) - 2 # Todas as estações exceto 2 terminais.
-    rev_d = [trip_distance - x for x in reversed(station_distances)]
-    def calculate_arrivals(trip_id: str, trip_duration: float, station_distances: list[float]):
+    def calculate_arrivals(trip_id: str, trip_duration: float, clean_stops: pd.DataFrame, trip_direction: int, is_express: bool = False, ):
+        if is_express:
+            express_stops = EXPRESSO_STOPS[route_id]
+            stops_to_consider = clean_stops[clean_stops['stop_id'].isin(express_stops)]
+        else:
+            stops_to_consider = clean_stops
+        if trip_direction == 0:
+            station_distances = list(stops_to_consider['distance'])
+        else:
+            station_distances = [trip_distance - x for x in reversed(list(stops_to_consider['distance']))]
+        intermediate_stations = len(station_distances) - 2 # Todas as estações exceto 2 terminais.
         running_time =  trip_duration - (DWELL * intermediate_stations) # Tempo de viagem é o total - o tempo parado nas estações intermediárias
         assert running_time > 0, f'{trip_id}: percurso menor que dwell acumulado'
         return [round((station_distance/ trip_distance) * running_time) + max(0,index-1) * DWELL for index, station_distance in enumerate(station_distances)]
-
+    expected = 0
     # Para montar as viagens em si
     for row in trips_df.itertuples(index=False):
-        trip_id, direction, departure, trip_duration = row.trip_id, row.direction_id, row.departure_time, row.trip_duration # type: ignore
+        trip_id, direction, departure, trip_duration, is_express, route_id = row.trip_id, row.direction_id, row.departure_time, row.trip_duration, row.express, row.route_id # type: ignore
         # Com a partida em segundos, a gente precisa das chegadas, soma o começo da viagem com a demora até a estação.
         # Aí a saída da estação tem o dwell se não for terminal.
         trip_start = to_sec(departure)
-        ids = forward_ids if direction == 0 else reverse_ids
-        offsets = calculate_arrivals(trip_id, trip_duration, station_distances if direction == 0 else rev_d)
+        if is_express:
+            express_stops = EXPRESSO_STOPS[route_id]
+            ids = clean_stops[clean_stops['stop_id'].isin(express_stops)]['stop_id'] if direction == 0 else clean_stops[clean_stops['stop_id'].isin(express_stops)]['stop_id'][::-1]
+            ids = list(ids)
+        else:
+            ids = forward_ids if direction == 0 else reverse_ids
+        expected+=len(ids)
+        offsets = calculate_arrivals(trip_id, trip_duration, clean_stops=clean_stops, is_express=is_express,trip_direction=direction)
         assert offsets[-1] == trip_duration, 'A última chegada deve coincidir com o final da viagem.'
         for seq, (stop_id, off) in enumerate(zip(ids, offsets), start=1):
             arr = to_hhmmss(trip_start + off)
             dep = arr if seq in (1, len(ids)) else to_hhmmss(trip_start + off + DWELL)
             rows.append((trip_id, arr, dep, stop_id, seq))
-    assert len(rows) == len(trips_df) * len(clean_stops), 'Devemos ter tantos stop times quanto a matriz de viagens * a matriz de paradas'   # 304
+    assert len(rows) == expected, 'Devemos ter tantos stop times quanto a matriz de viagens * a matriz de paradas (contando os expressos)'   # 304
     stop_times_df =  gpd.GeoDataFrame(data=rows, columns=["trip_id","arrival_time","departure_time","stop_id","stop_sequence"])
     return stop_times_df
 
@@ -192,7 +208,6 @@ def build_gtfs(file:str, timetable_pages: list[int], route_id: str, geojson_ids_
 
     stop_times_df = calculate_stop_times(station_distances=station_distances,clean_stops=clean_stops,trips_df=trips)
     # O tempo de chegada na estação é distância proporcional * tempo da viagem, arredondado, em segundos.
-    assert len(stop_times_df) == len(trips) * len(clean_stops)   # 304
     par = trips[trips['direction_id'] == 0].iloc[0]
     assert STOP_IDS[par['DESTINO']] == clean_stops['stop_id'].iloc[-1], \
         'rota orientada ao contrário do sentido 0'

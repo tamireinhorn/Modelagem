@@ -1,6 +1,8 @@
 
-import pdfplumber
 from typing import TypedDict
+
+import pdfplumber
+
 
 class ServiceDict(TypedDict):
     suffix: str
@@ -16,7 +18,8 @@ class RamalDict(TypedDict):
 RAMAIS_DICT: dict[str, RamalDict] = {
     'VIN-SAR': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24], 'end_stop_id':'SAR', 'route_ids_to_consider': [9963644]},
     'GIM-SAR': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25], 'end_stop_id':'SAR', 'route_ids_to_consider':[9963673]},
-    'SAR-CBL': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'end_stop_id':'CBL', 'route_ids_to_consider': [1306884, 6018221]}
+    'SAR-CBL': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'end_stop_id':'CBL', 'route_ids_to_consider': [1306884, 6018221]},
+    'BRX-CBL': {'geojson_path': 'BRX_CBL.geojson','pdf_pages': [9,16,23], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963650]}
 }
 IDENTIFY_SERVICES_DICT : dict[str, ServiceDict]
 IDENTIFY_SERVICES_DICT = {
@@ -87,14 +90,14 @@ STOP_IDS = {
     "Jacarezinho": "JAR",
     "Del Castilho": "DEL",
     "Pilares": "PLA",
-    "Tomáz Coelho": "TOM",
+    "Tomás Coelho": "TOM",
     "Cavalcanti": "CAV",
-    "Merc. de Madureira/Magno": "MMA",
+    "Mercadão de Madureira": "MMA",
     "Rocha Miranda": "RMA",
     "Honório Gurgel": "HON",
     "Barros Filho": "BFO",
     "Costa Barros": "COB",
-    "Pavuna": "PVN",
+    'Pavuna/São João de Meriti':'PVN',
     "Vila Rosali": "VRO",
     "Agostinho Porto": "AGO",
     "Coelho da Rocha": "CRA",
@@ -153,13 +156,21 @@ HEADSIGN_DICT = {
     'GUAII': 'Guapimirim',
     'Guapimirim': 'Guapimirim',
     'DPOII': 'Central do Brasil',
-    'Central do Brasil': 'Central do Brasil'
+    'Central do Brasil': 'Central do Brasil',
+    'Belford Roxo': 'Belford Roxo',
+    'BRXII': 'Belford Roxo',
+    
 }
 ROUTE_DICT = {
     'VILA': 'VIN-SAR',
     'GUAPIMIRIM': 'GIM-SAR',
-    'SARACURUNA': 'SAR-CBL'
+    'SARACURUNA': 'SAR-CBL',
+    'B. ROXO': 'BRX-CBL'
 
+}
+
+EXPRESSO_STOPS = {
+    'BRX-CBL':  ["BRX","CRA","AGO",'PVN','MMA', "PLA", "TRI", "MAR", "SCO","CBL"]
 }
 DWELL = 30
 
