@@ -80,10 +80,10 @@ STOP_IDS = {
     "Comendador Soares": "CSS",
     "Austin": "AUS",
     "Queimados": "QMO",
-    "Eng°. Pedreira": "EPA",
+    "Engenheiro Pedreira": "EPA",
     "Japeri": "JRI",
     "Dr. Eiras": "EIR",
-    "Lajes": "LAJ",
+    "Lages": "LAJ",
     "Paracambi": "PBI",
 
     # Ramal Belford Roxo
