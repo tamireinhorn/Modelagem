@@ -22,7 +22,8 @@ from constants import (
 
 def assemble_stops_gpd(s: gpd.GeoDataFrame, stop_order: list[int]) -> gpd.GeoDataFrame:
     new_df = s.copy(deep=True)
-    stops = new_df[new_df['railway'] == 'stop']
+    is_stop = (new_df['railway'] == 'stop') | (new_df['public_transport'] == 'stop_position')
+    stops = new_df[is_stop & new_df['name'].notna()].reset_index(drop=True)
     stops.reset_index(drop=True,inplace=True)
     clean_stops = gpd.GeoDataFrame()
     clean_stops['stop_name'] = stops['name']
@@ -36,6 +37,11 @@ def assemble_stops_gpd(s: gpd.GeoDataFrame, stop_order: list[int]) -> gpd.GeoDat
 def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
     columns = ['PREFIXO', 'ORIGEM', 'HORA DE PARTIDA', 'DESTINO', 'HORA DE CHEGADA', 'TIPO DE SERVIÇO']
     df = pd.DataFrame(columns=columns)
+    def _dur(dep:str, arr: str):
+        d = datetime.strptime(dep, '%H:%M')
+        a = datetime.strptime(arr, '%H:%M')
+        sec = (a - d).total_seconds()
+        return sec + 86400 if sec < 0 else sec
     for i in page_indices:
         page = pdf.pages[i]
         text = page.extract_text()
@@ -57,7 +63,7 @@ def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
             new_rows['departure_time'] = new_rows['HORA DE PARTIDA']
             new_rows['arrival_time'] = new_rows['HORA DE CHEGADA']
             new_rows['shape_id'] = new_rows['direction_id'].apply(lambda d: f'SHP_{route_id}_{d}')
-            new_rows['trip_duration']  = (new_rows['arrival_time'].apply(lambda x: datetime.strptime(x, '%H:%M')) - new_rows['departure_time'].apply(lambda x: datetime.strptime(x, '%H:%M'))).dt.total_seconds()
+            new_rows['trip_duration'] = [_dur(dp, ar) for dp, ar in zip(new_rows['departure_time'], new_rows['arrival_time'])]
             new_rows['express'] = new_rows['TIPO DE SERVIÇO'].apply(lambda d: d.upper()) == 'EXPRESSO'
             df = pd.concat([df, new_rows],axis=0, ignore_index=True)
     df['direction_id'] = df['direction_id'].astype(int)
@@ -86,25 +92,18 @@ def to_hhmmss(s: int) -> str:
     return f"{s//3600:02d}:{s%3600//60:02d}:{s%60:02d}"
 
 
-def adjust_route(gdf: gpd.GeoDataFrame,geojson_ids_to_consider: list[int], tol: int = 6,  expected_end_stop_id: str | None = None) -> tuple[list[tuple[float, float]], list[int], list[int]]:
+def adjust_route(gdf: gpd.GeoDataFrame, geojson_ids_to_consider: list[int],
+                 expected_end_stop_id: str | None = None,
+                 max_perp: float = 150.0) -> tuple[list[tuple[float, float]], list[int], list[int]]:
     ids_to_consider = [f'relation/{i}' for i in geojson_ids_to_consider]
-    routes: LineString | MultiLineString = gdf[(gdf['type'] == 'route') & (gdf['id'].isin(ids_to_consider))]['geometry']
-    def belongs_to(rels, rel_id: int) -> bool:
-        if not isinstance(rels, list):
-            return False
-        return any(r['rel'] in rel_id for r in rels)
+    routes = gdf[(gdf['type'] == 'route') & (gdf['id'].isin(ids_to_consider))]['geometry']
 
+    # ---- monta a spine ----
     if any(isinstance(r, MultiLineString) for r in routes):
-        # Se alguma rota é multiline string, você não pode sair usando.
-        rails = gdf[
-            (gdf['railway'] == 'rail') &
-            (gdf['@relations'].apply(lambda r: any(belongs_to(r, i) for i in geojson_ids_to_consider))) &
-            (gdf['service'].isna())
-        ]
-        merged = linemerge(list(rails.geometry))
-        parts = [list(g.coords) for g in merged.geoms if len(g.coords) >= 20]  # descarta cacos de pátio
+        # export já vem pré-filtrado pela relação, então railway=='rail' basta
+        rails = gdf[gdf['railway'] == 'rail']
+        parts = [list(g.coords) for g in rails.geometry if len(g.coords) >= 2]
 
-        # encadeia por ponta mais próxima
         def dist(a, b):
             return geopy.distance.geodesic((a[1], a[0]), (b[1], b[0])).meters
 
@@ -120,36 +119,54 @@ def adjust_route(gdf: gpd.GeoDataFrame,geojson_ids_to_consider: list[int], tol: 
             seg = parts.pop(best_i)
             if best_flip:
                 seg = seg[::-1]
-            # anexa na ponta mais próxima
             if dist(chain[-1], seg[0]) <= dist(chain[0], seg[-1]):
                 chain += seg
             else:
                 chain = seg + chain
-
         route = LineString(chain)
     else:
         route = linemerge(list(routes))
-    assert type(route) == LineString
-    missing_keys = []
-    stops = gdf[gdf['railway'] == 'stop'].reset_index(drop=True)
-    lookup = {(round(lon, tol), round(lat, tol)): i
-              for i, (lon, lat) in enumerate(list(route.coords))}
-    found = []
-    for idx, geom in stops.geometry.items():
-        key = (round(geom.x, tol), round(geom.y, tol))
-        if key in lookup: # Se a localização arredondada da estação está no dicionário, eu bati estação com ponto da rota.
-            found.append((lookup[key], idx)) # Aí coloco o índice da rota, índice da estação.
-        else:
-            missing_keys.append((idx, key))
-    found.sort() # Ordenando pela ordem na rota em si.
-    # Então algo como [(3,0), (17,11)] me diz que o ponto 3 da rota é a estação 0. O ponto 17 é a estação 11.
-    route_station_indices = [i for i, _ in found]
-    stop_order = [idx for _, idx in found]
-    # Pra saber o índice de começo e fim da rota, como antes, temos:
-    i_start, i_finish = found[0][0], found[-1][0]
-    corrected_route = route.coords[i_start:i_finish+1]
-    expected = stops['name'].nunique() # Nomes das estações devem ser únicos pra verificar. Evita ramais que tem duas vezes Saracuruna como parada, uma pra ida outra pra volta.
-    assert len(found) == expected, f"De {expected} estações foram encontradas {len(found)}"
+    assert route.geom_type == 'LineString', 'spine não fechou em LineString única'
+
+    # ---- estações: filtro largo (aceita stop_position sem railway=stop) ----
+    is_stop = (gdf['railway'] == 'stop') | (gdf['public_transport'] == 'stop_position')
+    stops = gdf[is_stop & gdf['name'].notna()].reset_index(drop=True)
+    osm_names = set(stops['name'])   
+    # ---- projeta na spine, em metros (UTM 23S) ----
+    route_utm = gpd.GeoSeries([route], crs=4326).to_crs(31983).iloc[0]
+    stops_utm = stops.to_crs(31983)
+    stops = stops.assign(
+        _perp=[route_utm.distance(g) for g in stops_utm.geometry],
+        _chain=[route_utm.project(g) for g in stops_utm.geometry],
+    )
+
+    # ---- dedup: 1 nó por nome, o mais perto da spine (pega a plataforma certa) ----
+    keep = stops.sort_values('_perp').drop_duplicates('name', keep='first').index
+    stops = stops.loc[keep].sort_values('_chain')
+
+    # ---- guarda: toda estação tem que estar SOBRE a spine ----
+    off = stops[stops['_perp'] > max_perp]
+    assert off.empty, (
+        f"{len(off)} estação(ões) fora da spine (>{max_perp:.0f} m) — "
+        f"spine incompleta ou nó de outro leito: {list(off['name'])}"
+    )
+
+    # ---- mapeia cada estação ao vértice mais próximo (índice na route) ----
+    coords_utm = list(route_utm.coords)
+    stops_utm = stops.to_crs(31983)
+
+    def nearest_vertex(g):
+        return min(range(len(coords_utm)),
+                   key=lambda k: (coords_utm[k][0] - g.x) ** 2 + (coords_utm[k][1] - g.y) ** 2)
+
+    route_station_indices = [nearest_vertex(g) for g in stops_utm.geometry]
+    stop_order = list(stops.index)  # índices na frame larga (is_stop & notna & reset_index)
+
+    # ---- recorta a spine entre 1ª e última estação ----
+    i_start, i_finish = min(route_station_indices), max(route_station_indices)
+    corrected_route = list(route.coords[i_start:i_finish + 1])
+
+    # ---- orientação: última estação = fim esperado do sentido 0 ----
     last_stop_id = STOP_IDS[stops.loc[stop_order[-1], 'name']]
     if last_stop_id != expected_end_stop_id:
         first_stop_id = STOP_IDS[stops.loc[stop_order[0], 'name']]
@@ -159,9 +176,10 @@ def adjust_route(gdf: gpd.GeoDataFrame,geojson_ids_to_consider: list[int], tol: 
         n = len(corrected_route)
         route_station_indices = [n - 1 - (i - i_start) for i in reversed(route_station_indices)]
         stop_order = stop_order[::-1]
-        i_start = 0
+    kept_names = set(stops['name']) 
+    missing = osm_names - kept_names
+    assert not missing, f"{route_id}: OSM tem estações que não entraram: {missing}"
     return corrected_route, route_station_indices, stop_order
-# Como esperamos que o trem pare DWELL segundos na estação, temos que corrigir os tempos.
 
 
 def build_shape_rows(route_id: str, corrected_route: list[tuple[float, float]], distances: list) -> gpd.GeoDataFrame:
