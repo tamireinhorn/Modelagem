@@ -4,3 +4,4 @@
 "SAR-CBL","1","SAR-CBL","Saracuruna-Central do Brasil","2","FA8835","000000"
 "BRX-CBL","1","BRX-CBL","Belford Roxo-Central do Brasil","2","660066","FFFFFF"
 "SCZ-CBL","1","SCZ-CBL","Santa Cruz-Central do Brasil","2","629F3F","000000"
+"JRI-CBL","1","SCZ-CBL","Santa Cruz-Central do Brasil","2","0fa2db","000000"
