@@ -20,7 +20,7 @@ RAMAIS_DICT: dict[str, RamalDict] = {
     #'GIM-SAR': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25], 'end_stop_id':'SAR', 'route_ids_to_consider':[9963673]},
     #'SAR-CBL': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'end_stop_id':'CBL', 'route_ids_to_consider': [1306884, 6018221]},
     #'BRX-CBL': {'geojson_path': 'BRX_CBL.geojson','pdf_pages': [9,16,23], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963650]},
-    'SCZ-CBL': {'geojson_path': 'SCZ_CBL.geojson','pdf_pages': [1,12,19], 'end_stop_id': 'CBL', 'route_ids_to_consider':[1609112]},
+    'SCZ-CBL': {'geojson_path': 'SCZ_CBL.geojson','pdf_pages': [1,12,19], 'end_stop_id': 'CBL', 'route_ids_to_consider':[6432130]},
 }
 IDENTIFY_SERVICES_DICT : dict[str, ServiceDict] 
 IDENTIFY_SERVICES_DICT = {

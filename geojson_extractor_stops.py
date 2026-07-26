@@ -5,7 +5,7 @@ import geopandas as gpd
 import geopy.distance
 import pandas as pd
 import pdfplumber
-from shapely.geometry import LineString
+from shapely.geometry import LineString, MultiLineString
 from shapely.ops import linemerge
 
 from constants import (
@@ -88,8 +88,47 @@ def to_hhmmss(s: int) -> str:
 
 def adjust_route(gdf: gpd.GeoDataFrame,geojson_ids_to_consider: list[int], tol: int = 6,  expected_end_stop_id: str | None = None) -> tuple[list[tuple[float, float]], list[int], list[int]]:
     ids_to_consider = [f'relation/{i}' for i in geojson_ids_to_consider]
-    routes: LineString = gdf[(gdf['type'] == 'route') & (gdf['id'].isin(ids_to_consider))]['geometry']
-    route = linemerge(list(routes))
+    routes: LineString | MultiLineString = gdf[(gdf['type'] == 'route') & (gdf['id'].isin(ids_to_consider))]['geometry']
+    def belongs_to(rels, rel_id: int) -> bool:
+        if not isinstance(rels, list):
+            return False
+        return any(r['rel'] in rel_id for r in rels)
+
+    if any(isinstance(r, MultiLineString) for r in routes):
+        # Se alguma rota é multiline string, você não pode sair usando.
+        rails = gdf[
+            (gdf['railway'] == 'rail') &
+            (gdf['@relations'].apply(lambda r: any(belongs_to(r, i) for i in geojson_ids_to_consider))) &
+            (gdf['service'].isna())
+        ]
+        merged = linemerge(list(rails.geometry))
+        parts = [list(g.coords) for g in merged.geoms if len(g.coords) >= 20]  # descarta cacos de pátio
+
+        # encadeia por ponta mais próxima
+        def dist(a, b):
+            return geopy.distance.geodesic((a[1], a[0]), (b[1], b[0])).meters
+
+        chain = parts.pop(0)
+        while parts:
+            best_i, best_flip, best_d = None, False, float('inf')
+            for i, seg in enumerate(parts):
+                for flip in (False, True):
+                    s = seg[::-1] if flip else seg
+                    d = min(dist(chain[-1], s[0]), dist(chain[0], s[-1]))
+                    if d < best_d:
+                        best_i, best_flip, best_d = i, flip, d
+            seg = parts.pop(best_i)
+            if best_flip:
+                seg = seg[::-1]
+            # anexa na ponta mais próxima
+            if dist(chain[-1], seg[0]) <= dist(chain[0], seg[-1]):
+                chain += seg
+            else:
+                chain = seg + chain
+
+        route = LineString(chain)
+    else:
+        route = linemerge(list(routes))
     assert type(route) == LineString
     missing_keys = []
     stops = gdf[gdf['railway'] == 'stop'].reset_index(drop=True)
