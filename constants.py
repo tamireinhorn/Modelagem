@@ -83,7 +83,7 @@ STOP_IDS = {
     "Engenheiro Pedreira": "EPA",
     "Japeri": "JRI",
     "Dr. Eiras": "EIR",
-    "Lages": "LAJ",
+    "Lages": "LAG",
     "Paracambi": "PBI",
 
     # Ramal Belford Roxo
@@ -180,7 +180,8 @@ EXPRESSO_STOPS = {
     'BRX-CBL':  ["BRX","CRA","AGO",'PVN','MMA', "PLA", "TRI", "MAR", "SCO","CBL"],
     'SCZ-CBL': ["CBL", "SCO", "MAR", "EDO", "MMA", "DEO", "VMR", "MGA", "REA", 
     "PML","GSA", "BGU", "SEN", "STO", "AVS", "CGE", "BME", "IBA", "COS", 
-    "PAC", "TNS", "SCZ"]
+    "PAC", "TNS", "SCZ"],
+    'JRI-CBL': ["CBL", "SCO", "MAR", "SVF","EDO", "MMA", "DEO", "RIC","ACT","OLI","NLS","EPS","MES","JUS","NIU","CSS","AUS","QMO","EPA","JRI"]
 }
 DWELL = 30
 
