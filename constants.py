@@ -16,10 +16,10 @@ class RamalDict(TypedDict):
 
 # Ramais são pensados como sendo sempre em direção ao centro, por pendularidade, mesmo que o nome não reflita isso no momento.
 RAMAIS_DICT: dict[str, RamalDict] = {
-    #'VIN-SAR': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24], 'end_stop_id':'SAR', 'route_ids_to_consider': [9963644]},
-    #'GIM-SAR': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25], 'end_stop_id':'SAR', 'route_ids_to_consider':[9963673]},
-    #'SAR-CBL': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'end_stop_id':'CBL', 'route_ids_to_consider': [1306884, 6018221]},
-    #'BRX-CBL': {'geojson_path': 'BRX_CBL.geojson','pdf_pages': [9,16,23], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963650]},
+    # 'VIN-SAR': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24], 'end_stop_id':'SAR', 'route_ids_to_consider': [9963644]},
+    # 'GIM-SAR': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25], 'end_stop_id':'SAR', 'route_ids_to_consider':[9963673]},
+    # 'SAR-CBL': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'end_stop_id':'CBL', 'route_ids_to_consider': [1306884, 6018221]},
+    # 'BRX-CBL': {'geojson_path': 'BRX_CBL.geojson','pdf_pages': [9,16,23], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963650]},
     'SCZ-CBL': {'geojson_path': 'SCZ_CBL.geojson','pdf_pages': [1,12,19], 'end_stop_id': 'CBL', 'route_ids_to_consider':[6432130]},
 }
 IDENTIFY_SERVICES_DICT : dict[str, ServiceDict] 
@@ -31,22 +31,22 @@ IDENTIFY_SERVICES_DICT = {
 STOP_IDS = {
     # Tronco Central
     "Central do Brasil": "CBL",
-    "Pça. da Bandeira": "PBA",
+    "Praça da Bandeira": "PBA",
     "São Cristóvão": "SCO",
     "Maracanã": "MAR",
-    "Mangueira": "MAN",
+    "Mangueira / Jamelão": "MAN",
     "São Francisco Xavier": "SFX",
     "Riachuelo": "RIA",
     "Sampaio": "SPO",
     "Engenho Novo": "ENO",
     "Méier": "MER",
-    "Engenho de Dentro": "EDO",
+    "Olímpica Engenho de Dentro": "EDO",
     "Piedade": "PIE",
     "Quintino": "QTO",
     "Cascadura": "CAS",
     "Madureira": "MAD",
     "Oswaldo Cruz": "OCZ",
-    "Bento Ribeiro": "BRO",
+    "Prefeito Bento Ribeiro": "BRO",
     "Marechal Hermes": "MHS",
     "Deodoro": "DEO",
 
@@ -54,20 +54,20 @@ STOP_IDS = {
     "Vila Militar": "VMR",
     "Magalhães Bastos": "MGA",
     "Realengo": "REA",
-    "Padre Miguel": "PML",
+    "Mocidade/Padre Miguel": "PML",
     "Guilherme da Silveira": "GSA",
     "Bangu": "BGU",
     "Senador Camará": "SEN",
     "Santíssimo": "STO",
-    "Augusto Vasconcellos": "AVS",
+    "Augusto Vasconcelos": "AVS",
     "Campo Grande": "CGE",
-    "Benjamin do Monte": "BME",
+    "Benjamim do Monte": "BME",
     "Inhoaíba": "IBA",
     "Cosmos": "COS",
     "Paciência": "PAC",
     "Tancredo Neves": "TNS",
     "Santa Cruz": "SCZ",
-
+    "Silva Freire": "SVF",
     # Ramal Japeri / Paracambi
     "Ricardo de Albuquerque": "RIC",
     "Anchieta": "ACT",
