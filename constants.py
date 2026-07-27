@@ -23,13 +23,16 @@ RAMAIS_DICT: dict[str, RamalDict] = {
     # 'BRX-CBL': {'geojson_path': 'BRX_CBL.geojson','pdf_pages': [9,16,23], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963650]},
     # 'SCZ-CBL': {'geojson_path': 'SCZ_CBL.geojson','pdf_pages': [1,12,19], 'end_stop_id': 'CBL', 'route_ids_to_consider':[6432130]},
     # 'JRI-CBL': {'geojson_path': 'JRI_CBL.geojson','pdf_pages': [2,13,20], 'end_stop_id': 'CBL', 'route_ids_to_consider':[6432247]},
-    'DEO-CBL': {'geojson_path': 'DEO_CBL.geojson','pdf_pages': [3], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963664]},
+    #'DEO-CBL': {'geojson_path': 'DEO_CBL.geojson','pdf_pages': [3], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963664]},
 }
 IDENTIFY_SERVICES_DICT : dict[str, ServiceDict] 
 IDENTIFY_SERVICES_DICT = {
     'DIA ÚTIL': {'suffix': 'U', 'id': 'U__'},
     'SÁBADO': {'suffix': 'S', 'id': '_S_'},
-    'DOMINGO': {'suffix': 'D', 'id': '__D'}}
+    'DOMINGO': {'suffix': 'D', 'id': '__D'},
+    'SEG': {'suffix':'SEG', 'id': 'MON'},
+    'TER A SEXTA': {'suffix':'TER_SEX', 'id': 'TER_SEX'},
+    }
 
 STOP_IDS = {
     # Tronco Central
