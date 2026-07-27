@@ -118,6 +118,7 @@ def adjust_route(gdf: gpd.GeoDataFrame, geojson_ids_to_consider: list[int],
                     d = min(dist(chain[-1], s[0]), dist(chain[0], s[-1]))
                     if d < best_d:
                         best_i, best_flip, best_d = i, flip, d
+            assert best_i is not None
             seg = parts.pop(best_i)
             if best_flip:
                 seg = seg[::-1]
