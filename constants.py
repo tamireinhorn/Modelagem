@@ -1,3 +1,4 @@
+from geopy.units import m
 
 from typing import TypedDict
 
@@ -16,11 +17,12 @@ class RamalDict(TypedDict):
 
 # Ramais são pensados como sendo sempre em direção ao centro, por pendularidade, mesmo que o nome não reflita isso no momento.
 RAMAIS_DICT: dict[str, RamalDict] = {
-    'VIN-SAR': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24], 'end_stop_id':'SAR', 'route_ids_to_consider': [9963644]},
-    'GIM-SAR': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25], 'end_stop_id':'SAR', 'route_ids_to_consider':[9963673]},
-    'SAR-CBL': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'end_stop_id':'CBL', 'route_ids_to_consider': [1306884, 6018221]},
-    'BRX-CBL': {'geojson_path': 'BRX_CBL.geojson','pdf_pages': [9,16,23], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963650]},
-    'SCZ-CBL': {'geojson_path': 'SCZ_CBL.geojson','pdf_pages': [1,12,19], 'end_stop_id': 'CBL', 'route_ids_to_consider':[6432130]},
+   # 'VIN-SAR': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24], 'end_stop_id':'SAR', 'route_ids_to_consider': [9963644]},
+    #'GIM-SAR': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25], 'end_stop_id':'SAR', 'route_ids_to_consider':[9963673]},
+    #'SAR-CBL': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'end_stop_id':'CBL', 'route_ids_to_consider': [1306884, 6018221]},
+    #'BRX-CBL': {'geojson_path': 'BRX_CBL.geojson','pdf_pages': [9,16,23], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963650]},
+    'SCZ-CBL': {'geojson_path': 'SCZ_CBL.geojson','pdf_pages': [1,12,19], 'end_stop_id': 'CBL', 'route_ids_to_consider':[6432130]}, #TODO: Trens com origem em Campo Grande.
+   # 'JRI-CBL': {'geojson_path': 'JRI_CBL.geojson','pdf_pages': [2,13,20], 'end_stop_id': 'CBL', 'route_ids_to_consider':[6432130]},
 }
 IDENTIFY_SERVICES_DICT : dict[str, ServiceDict] 
 IDENTIFY_SERVICES_DICT = {
@@ -162,6 +164,10 @@ HEADSIGN_DICT = {
     'BRXII': 'Belford Roxo',
     'SCZII': 'Santa Cruz',
     'Santa Cruz': 'Santa Cruz',
+    'Japeri': 'Japeri',
+    'JAPII': 'Japeri',
+    'Nova Iguaçu': 'Nova Iguaçu'
+    
 }
 ROUTE_DICT = {
     'VILA': 'VIN-SAR',
@@ -178,10 +184,10 @@ ROUTE_DICT = {
 
 EXPRESSO_STOPS = {
     'BRX-CBL':  ["BRX","CRA","AGO",'PVN','MMA', "PLA", "TRI", "MAR", "SCO","CBL"],
-    'SCZ-CBL': ["CBL", "SCO", "MAR", "EDO", "MMA", "DEO", "VMR", "MGA", "REA", 
+    'SCZ-CBL': ["CBL", "SCO", "MAR", "EDO", "MAD", "DEO", "VMR", "MGA", "REA", 
     "PML","GSA", "BGU", "SEN", "STO", "AVS", "CGE", "BME", "IBA", "COS", 
     "PAC", "TNS", "SCZ"],
-    'JRI-CBL': ["CBL", "SCO", "MAR", "SVF","EDO", "MMA", "DEO", "RIC","ACT","OLI","NLS","EPS","MES","JUS","NIU","CSS","AUS","QMO","EPA","JRI"]
+    'JRI-CBL': ["CBL", "SCO", "MAR", "SVF","EDO", "MAD", "DEO", "RIC","ACT","OLI","NLS","EPS","MES","JUS","NIU","CSS","AUS","QMO","EPA","JRI"]
 }
 DWELL = 30
 
