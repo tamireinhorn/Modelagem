@@ -1,0 +1,1384 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-07-28T02:37:02Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "relation/9963666",
+        "colour": "#FA8835",
+        "from": "Saracuruna",
+        "interval": "20",
+        "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+        "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+        "network": "SuperVia",
+        "network:wikidata": "Q1125591",
+        "network:wikipedia": "en:SuperVia",
+        "opening_hours": "Mo-Su 04:50-21:00",
+        "operator": "SuperVia",
+        "public_transport:version": "2",
+        "ref": "Saracuruna",
+        "route": "train",
+        "service": "commuter",
+        "to": "Gramacho",
+        "type": "route",
+        "wikidata": "Q10318727"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.3043011,
+            -22.7516863
+          ],
+          [
+            -43.3048916,
+            -22.7509271
+          ],
+          [
+            -43.3055817,
+            -22.7500098
+          ],
+          [
+            -43.3059236,
+            -22.749579
+          ],
+          [
+            -43.30619,
+            -22.7491883
+          ],
+          [
+            -43.3068359,
+            -22.748178
+          ],
+          [
+            -43.3069492,
+            -22.7479905
+          ],
+          [
+            -43.3071613,
+            -22.7476081
+          ],
+          [
+            -43.3073647,
+            -22.7471223
+          ],
+          [
+            -43.3074273,
+            -22.7468819
+          ],
+          [
+            -43.3075262,
+            -22.7463208
+          ],
+          [
+            -43.3075534,
+            -22.7459133
+          ],
+          [
+            -43.307508,
+            -22.7454276
+          ],
+          [
+            -43.307399,
+            -22.7449252
+          ],
+          [
+            -43.3071085,
+            -22.7442302
+          ],
+          [
+            -43.3064396,
+            -22.7430161
+          ],
+          [
+            -43.3058139,
+            -22.7418755
+          ],
+          [
+            -43.3055983,
+            -22.7414974
+          ],
+          [
+            -43.3049718,
+            -22.74037
+          ],
+          [
+            -43.3043907,
+            -22.7393261
+          ],
+          [
+            -43.3037915,
+            -22.7382598
+          ],
+          [
+            -43.3032043,
+            -22.7371936
+          ],
+          [
+            -43.3026263,
+            -22.7361161
+          ],
+          [
+            -43.3020149,
+            -22.7350387
+          ],
+          [
+            -43.3015034,
+            -22.734084
+          ],
+          [
+            -43.3009193,
+            -22.7330373
+          ],
+          [
+            -43.3004563,
+            -22.732211
+          ],
+          [
+            -43.3000392,
+            -22.7314683
+          ],
+          [
+            -43.3000052,
+            -22.7314128
+          ],
+          [
+            -43.2979391,
+            -22.7276546
+          ],
+          [
+            -43.2967525,
+            -22.725421
+          ],
+          [
+            -43.2960473,
+            -22.7240687
+          ],
+          [
+            -43.2955514,
+            -22.723177
+          ],
+          [
+            -43.2951056,
+            -22.722439
+          ],
+          [
+            -43.293443,
+            -22.719591
+          ],
+          [
+            -43.291547,
+            -22.7162355
+          ],
+          [
+            -43.2904803,
+            -22.7143982
+          ],
+          [
+            -43.2894844,
+            -22.712607
+          ],
+          [
+            -43.2877593,
+            -22.7095511
+          ],
+          [
+            -43.2874676,
+            -22.7091475
+          ],
+          [
+            -43.2871134,
+            -22.7087055
+          ],
+          [
+            -43.2869176,
+            -22.7084941
+          ],
+          [
+            -43.2866967,
+            -22.7082903
+          ],
+          [
+            -43.2854258,
+            -22.7073947
+          ],
+          [
+            -43.2834882,
+            -22.7059801
+          ],
+          [
+            -43.2829298,
+            -22.7055573
+          ],
+          [
+            -43.2825883,
+            -22.7052614
+          ],
+          [
+            -43.2820767,
+            -22.7048954
+          ],
+          [
+            -43.2802756,
+            -22.7035772
+          ],
+          [
+            -43.2802514,
+            -22.7035594
+          ],
+          [
+            -43.2798837,
+            -22.7032876
+          ],
+          [
+            -43.2789894,
+            -22.7026265
+          ],
+          [
+            -43.2787837,
+            -22.7024797
+          ],
+          [
+            -43.2783637,
+            -22.7022192
+          ],
+          [
+            -43.2781341,
+            -22.7020501
+          ],
+          [
+            -43.2766455,
+            -22.7009118
+          ],
+          [
+            -43.275859,
+            -22.7003401
+          ],
+          [
+            -43.2744053,
+            -22.6992573
+          ],
+          [
+            -43.2740365,
+            -22.6989005
+          ],
+          [
+            -43.2738086,
+            -22.6986238
+          ],
+          [
+            -43.2734286,
+            -22.6980025
+          ],
+          [
+            -43.2728319,
+            -22.6970492
+          ],
+          [
+            -43.2724781,
+            -22.6966581
+          ],
+          [
+            -43.2720919,
+            -22.6963818
+          ],
+          [
+            -43.2717885,
+            -22.6962127
+          ],
+          [
+            -43.2709958,
+            -22.6958722
+          ],
+          [
+            -43.2687813,
+            -22.6950067
+          ],
+          [
+            -43.2683313,
+            -22.6948006
+          ],
+          [
+            -43.2678979,
+            -22.6945484
+          ],
+          [
+            -43.2662945,
+            -22.6935335
+          ],
+          [
+            -43.2645044,
+            -22.6923802
+          ],
+          [
+            -43.2640077,
+            -22.691962
+          ],
+          [
+            -43.263391,
+            -22.69131
+          ],
+          [
+            -43.262516,
+            -22.6903999
+          ],
+          [
+            -43.2611142,
+            -22.6889418
+          ],
+          [
+            -43.2592166,
+            -22.6869389
+          ],
+          [
+            -43.2574067,
+            -22.6850576
+          ],
+          [
+            -43.25684,
+            -22.6845462
+          ],
+          [
+            -43.25649,
+            -22.6843156
+          ],
+          [
+            -43.25594,
+            -22.6840503
+          ],
+          [
+            -43.2537357,
+            -22.6830584
+          ],
+          [
+            -43.2534648,
+            -22.6829046
+          ],
+          [
+            -43.2532065,
+            -22.6827316
+          ],
+          [
+            -43.2509798,
+            -22.681078
+          ],
+          [
+            -43.2508058,
+            -22.6809194
+          ],
+          [
+            -43.2507146,
+            -22.6808414
+          ],
+          [
+            -43.2504129,
+            -22.6806162
+          ],
+          [
+            -43.2502172,
+            -22.680455
+          ],
+          [
+            -43.2476039,
+            -22.6780715
+          ],
+          [
+            -43.2474019,
+            -22.6778873
+          ]
+        ]
+      },
+      "id": "relation/9963666"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/88150118",
+        "bridge": "yes",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1600",
+        "layer": "1",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "railway:etcs": "1",
+        "source": "Bing",
+        "usage": "main",
+        "voltage": "3000",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.2960473,
+            -22.7240687
+          ],
+          [
+            -43.2955514,
+            -22.723177
+          ]
+        ]
+      },
+      "id": "way/88150118"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/88150137",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1600",
+        "name": "Via A",
+        "passenger_lines": "2",
+        "railway": "rail",
+        "railway:etcs": "1",
+        "source": "Bing",
+        "usage": "main",
+        "voltage": "3000",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.3068359,
+            -22.748178
+          ],
+          [
+            -43.3069492,
+            -22.7479905
+          ],
+          [
+            -43.3071613,
+            -22.7476081
+          ],
+          [
+            -43.3073647,
+            -22.7471223
+          ],
+          [
+            -43.3074273,
+            -22.7468819
+          ],
+          [
+            -43.3075262,
+            -22.7463208
+          ],
+          [
+            -43.3075534,
+            -22.7459133
+          ]
+        ]
+      },
+      "id": "way/88150137"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/88150139",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1600",
+        "name": "Via A",
+        "passenger_lines": "2",
+        "railway": "rail",
+        "railway:etcs": "1",
+        "source": "Bing",
+        "usage": "main",
+        "voltage": "3000",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.3059236,
+            -22.749579
+          ],
+          [
+            -43.30619,
+            -22.7491883
+          ]
+        ]
+      },
+      "id": "way/88150139"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/88150145",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1600",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "railway:etcs": "1",
+        "source": "Bing",
+        "usage": "main",
+        "voltage": "3000",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.2955514,
+            -22.723177
+          ],
+          [
+            -43.2951056,
+            -22.722439
+          ],
+          [
+            -43.293443,
+            -22.719591
+          ],
+          [
+            -43.291547,
+            -22.7162355
+          ],
+          [
+            -43.2904803,
+            -22.7143982
+          ],
+          [
+            -43.2894844,
+            -22.712607
+          ],
+          [
+            -43.2877593,
+            -22.7095511
+          ],
+          [
+            -43.2874676,
+            -22.7091475
+          ],
+          [
+            -43.2871134,
+            -22.7087055
+          ],
+          [
+            -43.2869176,
+            -22.7084941
+          ],
+          [
+            -43.2866967,
+            -22.7082903
+          ],
+          [
+            -43.2854258,
+            -22.7073947
+          ],
+          [
+            -43.2834882,
+            -22.7059801
+          ]
+        ]
+      },
+      "id": "way/88150145"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/88150150",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1600",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "railway:etcs": "1",
+        "source": "Bing",
+        "usage": "main",
+        "voltage": "3000",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.3075534,
+            -22.7459133
+          ],
+          [
+            -43.307508,
+            -22.7454276
+          ],
+          [
+            -43.307399,
+            -22.7449252
+          ],
+          [
+            -43.3071085,
+            -22.7442302
+          ],
+          [
+            -43.3064396,
+            -22.7430161
+          ],
+          [
+            -43.3058139,
+            -22.7418755
+          ],
+          [
+            -43.3055983,
+            -22.7414974
+          ],
+          [
+            -43.3049718,
+            -22.74037
+          ],
+          [
+            -43.3043907,
+            -22.7393261
+          ],
+          [
+            -43.3037915,
+            -22.7382598
+          ],
+          [
+            -43.3032043,
+            -22.7371936
+          ],
+          [
+            -43.3026263,
+            -22.7361161
+          ],
+          [
+            -43.3020149,
+            -22.7350387
+          ],
+          [
+            -43.3015034,
+            -22.734084
+          ],
+          [
+            -43.3009193,
+            -22.7330373
+          ],
+          [
+            -43.3004563,
+            -22.732211
+          ],
+          [
+            -43.3000392,
+            -22.7314683
+          ],
+          [
+            -43.3000052,
+            -22.7314128
+          ],
+          [
+            -43.2979391,
+            -22.7276546
+          ],
+          [
+            -43.2967525,
+            -22.725421
+          ],
+          [
+            -43.2960473,
+            -22.7240687
+          ]
+        ]
+      },
+      "id": "way/88150150"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/88150163",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1600",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "railway:etcs": "1",
+        "source": "Bing",
+        "usage": "main",
+        "voltage": "3000",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.2783637,
+            -22.7022192
+          ],
+          [
+            -43.2781341,
+            -22.7020501
+          ],
+          [
+            -43.2766455,
+            -22.7009118
+          ],
+          [
+            -43.275859,
+            -22.7003401
+          ],
+          [
+            -43.2744053,
+            -22.6992573
+          ],
+          [
+            -43.2740365,
+            -22.6989005
+          ],
+          [
+            -43.2738086,
+            -22.6986238
+          ],
+          [
+            -43.2734286,
+            -22.6980025
+          ],
+          [
+            -43.2728319,
+            -22.6970492
+          ],
+          [
+            -43.2724781,
+            -22.6966581
+          ],
+          [
+            -43.2720919,
+            -22.6963818
+          ],
+          [
+            -43.2717885,
+            -22.6962127
+          ],
+          [
+            -43.2709958,
+            -22.6958722
+          ],
+          [
+            -43.2687813,
+            -22.6950067
+          ],
+          [
+            -43.2683313,
+            -22.6948006
+          ],
+          [
+            -43.2678979,
+            -22.6945484
+          ],
+          [
+            -43.2662945,
+            -22.6935335
+          ],
+          [
+            -43.2645044,
+            -22.6923802
+          ],
+          [
+            -43.2640077,
+            -22.691962
+          ],
+          [
+            -43.263391,
+            -22.69131
+          ],
+          [
+            -43.262516,
+            -22.6903999
+          ],
+          [
+            -43.2611142,
+            -22.6889418
+          ],
+          [
+            -43.2592166,
+            -22.6869389
+          ],
+          [
+            -43.2574067,
+            -22.6850576
+          ],
+          [
+            -43.25684,
+            -22.6845462
+          ],
+          [
+            -43.25649,
+            -22.6843156
+          ],
+          [
+            -43.25594,
+            -22.6840503
+          ],
+          [
+            -43.2537357,
+            -22.6830584
+          ],
+          [
+            -43.2534648,
+            -22.6829046
+          ],
+          [
+            -43.2532065,
+            -22.6827316
+          ],
+          [
+            -43.2509798,
+            -22.681078
+          ],
+          [
+            -43.2508058,
+            -22.6809194
+          ],
+          [
+            -43.2507146,
+            -22.6808414
+          ],
+          [
+            -43.2504129,
+            -22.6806162
+          ],
+          [
+            -43.2502172,
+            -22.680455
+          ],
+          [
+            -43.2476039,
+            -22.6780715
+          ],
+          [
+            -43.2474019,
+            -22.6778873
+          ]
+        ]
+      },
+      "id": "way/88150163"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/88150166",
+        "bridge": "yes",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1600",
+        "layer": "1",
+        "name": "Via A",
+        "passenger_lines": "2",
+        "railway": "rail",
+        "railway:etcs": "1",
+        "source": "Bing",
+        "usage": "main",
+        "voltage": "3000",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.30619,
+            -22.7491883
+          ],
+          [
+            -43.3068359,
+            -22.748178
+          ]
+        ]
+      },
+      "id": "way/88150166"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/88150174",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1600",
+        "name": "Via B",
+        "passenger_lines": "2",
+        "railway": "rail",
+        "railway:etcs": "1",
+        "source": "Bing",
+        "usage": "main",
+        "voltage": "3000",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.2834882,
+            -22.7059801
+          ],
+          [
+            -43.2829298,
+            -22.7055573
+          ],
+          [
+            -43.2825883,
+            -22.7052614
+          ],
+          [
+            -43.2820767,
+            -22.7048954
+          ],
+          [
+            -43.2802756,
+            -22.7035772
+          ],
+          [
+            -43.2802514,
+            -22.7035594
+          ],
+          [
+            -43.2798837,
+            -22.7032876
+          ],
+          [
+            -43.2789894,
+            -22.7026265
+          ],
+          [
+            -43.2787837,
+            -22.7024797
+          ],
+          [
+            -43.2783637,
+            -22.7022192
+          ]
+        ]
+      },
+      "id": "way/88150174"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/401002232",
+        "electrified": "contact_line",
+        "frequency": "0",
+        "gauge": "1600",
+        "name": "Linha Saracuruna - Via A",
+        "railway": "rail",
+        "railway:etcs": "1",
+        "source": "Bing",
+        "usage": "main",
+        "voltage": "3000",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.3043011,
+            -22.7516863
+          ],
+          [
+            -43.3048916,
+            -22.7509271
+          ],
+          [
+            -43.3055817,
+            -22.7500098
+          ],
+          [
+            -43.3059236,
+            -22.749579
+          ]
+        ]
+      },
+      "id": "way/401002232"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4698244656",
+        "name": "Gramacho",
+        "operator": "SuperVia",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.3043011,
+          -22.7516863
+        ]
+      },
+      "id": "node/4698244656"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5457770608",
+        "name": "Campos Elíseos",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2802514,
+          -22.7035594
+        ]
+      },
+      "id": "node/5457770608"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5457770609",
+        "name": "Jardim Primavera",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.262516,
+          -22.6903999
+        ]
+      },
+      "id": "node/5457770609"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6691739665",
+        "name": "Saracuruna",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 9963666,
+            "reltags": {
+              "colour": "#FA8835",
+              "from": "Saracuruna",
+              "interval": "20",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Saracuruna: Saracuruna→ Gramacho",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "Saracuruna",
+              "route": "train",
+              "service": "commuter",
+              "to": "Gramacho",
+              "type": "route",
+              "wikidata": "Q10318727"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2476039,
+          -22.6780715
+        ]
+      },
+      "id": "node/6691739665"
+    }
+  ]
+}
