@@ -8,3 +8,4 @@
 "DEO-CBL","1","DEO-CBL","Deodoro-Central do Brasil","2","F60619","000000"
 "PBI-JRI","1","PBI-JRI","Paracambi-Japeri","2","5194C4","000000"
 "GRM-CBL","1","GRM-CBL","Gramacho-Central do Brasil","2","FA8835","000000"
+"SAR-GRM","1","SAR-GRM","Saracuruna-Gramacho","2","FA8835","000000"
