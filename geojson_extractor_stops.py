@@ -46,7 +46,7 @@ def extract_trips(page_indices: list[int], pdf: pdfplumber.PDF) -> pd.DataFrame:
         page = pdf.pages[i]
         text = page.extract_text()
         header = text.splitlines()[0]
-        service_text, route_text = map(lambda x: x.strip().upper(), header.split('-'))
+        service_text, route_text = map(lambda x: x.strip().upper(), header.split('-', 1))
         if 'PARACAMBI' in route_text and service_text == 'DIA ÚTIL':
             # Paracambi vem no formato Dia Útil - Paracmbi dia(s) semana
             route_text, service_text = route_text.split(' ', 1)
