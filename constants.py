@@ -34,7 +34,7 @@ IDENTIFY_SERVICES_DICT = {
     'DIA ÚTIL': {'suffix': 'U', 'id': 'U__'},
     'SÁBADO': {'suffix': 'S', 'id': '_S_'},
     'DOMINGO': {'suffix': 'D', 'id': '__D'},
-    'SEG': {'suffix':'SEG', 'id': 'MON'},
+    'SEG': {'suffix':'SEG', 'id': 'SEG'},
     'TER A SEXTA': {'suffix':'TER_SEX', 'id': 'TER_SEX'},
     }
 
