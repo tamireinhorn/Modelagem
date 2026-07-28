@@ -1,0 +1,1536 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-07-27T21:29:50Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "relation/1578818",
+        "colour": "#5194C4",
+        "from": "Paracambi",
+        "interval": "40",
+        "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+        "name": "Linha Paracambi: Paracambi - Japeri",
+        "network": "SuperVia",
+        "network:wikidata": "Q1125591",
+        "network:wikipedia": "en:SuperVia",
+        "opening_hours": "Mo-Su 04:50-21:00",
+        "operator": "SuperVia",
+        "public_transport:version": "2",
+        "ref": "JRI-PBI",
+        "route": "train",
+        "service": "commuter",
+        "to": "Japeri",
+        "type": "route",
+        "wikidata": "Q10318719"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.6535839,
+            -22.644102
+          ],
+          [
+            -43.6542293,
+            -22.6438419
+          ],
+          [
+            -43.6548776,
+            -22.6435808
+          ],
+          [
+            -43.6551297,
+            -22.6435016
+          ],
+          [
+            -43.6554516,
+            -22.6434521
+          ],
+          [
+            -43.655693,
+            -22.6434224
+          ],
+          [
+            -43.6561382,
+            -22.6433927
+          ],
+          [
+            -43.6564782,
+            -22.643415
+          ],
+          [
+            -43.6568673,
+            -22.643459
+          ],
+          [
+            -43.6573291,
+            -22.6435462
+          ],
+          [
+            -43.6575061,
+            -22.6436006
+          ],
+          [
+            -43.6578226,
+            -22.6436996
+          ],
+          [
+            -43.6581767,
+            -22.6438234
+          ],
+          [
+            -43.6585844,
+            -22.643967
+          ],
+          [
+            -43.6589331,
+            -22.6440858
+          ],
+          [
+            -43.6594749,
+            -22.644274
+          ],
+          [
+            -43.6597909,
+            -22.6443909
+          ],
+          [
+            -43.660301,
+            -22.6445562
+          ],
+          [
+            -43.6607275,
+            -22.6446899
+          ],
+          [
+            -43.6611258,
+            -22.6447889
+          ],
+          [
+            -43.6615992,
+            -22.6448718
+          ],
+          [
+            -43.6620686,
+            -22.6449089
+          ],
+          [
+            -43.6630503,
+            -22.6449597
+          ],
+          [
+            -43.6638094,
+            -22.6449844
+          ],
+          [
+            -43.6649627,
+            -22.6449918
+          ],
+          [
+            -43.6656037,
+            -22.644977
+          ],
+          [
+            -43.6669368,
+            -22.6449274
+          ],
+          [
+            -43.6675295,
+            -22.6448755
+          ],
+          [
+            -43.6681438,
+            -22.6448087
+          ],
+          [
+            -43.6687017,
+            -22.644727
+          ],
+          [
+            -43.6693092,
+            -22.6446044
+          ],
+          [
+            -43.6699435,
+            -22.6444819
+          ],
+          [
+            -43.6709038,
+            -22.6443111
+          ],
+          [
+            -43.6714321,
+            -22.6441947
+          ],
+          [
+            -43.6720316,
+            -22.644071
+          ],
+          [
+            -43.6726922,
+            -22.6439346
+          ],
+          [
+            -43.6747983,
+            -22.6435375
+          ],
+          [
+            -43.6753154,
+            -22.6434209
+          ],
+          [
+            -43.6758699,
+            -22.643217
+          ],
+          [
+            -43.6762373,
+            -22.6430091
+          ],
+          [
+            -43.6766182,
+            -22.6427132
+          ],
+          [
+            -43.6770133,
+            -22.6422896
+          ],
+          [
+            -43.6772746,
+            -22.641897
+          ],
+          [
+            -43.6774471,
+            -22.6415415
+          ],
+          [
+            -43.6775905,
+            -22.6411363
+          ],
+          [
+            -43.6783166,
+            -22.6384887
+          ],
+          [
+            -43.6788672,
+            -22.6368672
+          ],
+          [
+            -43.6791422,
+            -22.6359648
+          ],
+          [
+            -43.6792333,
+            -22.6357112
+          ],
+          [
+            -43.6793702,
+            -22.6354512
+          ],
+          [
+            -43.6794935,
+            -22.6352408
+          ],
+          [
+            -43.6796249,
+            -22.6350428
+          ],
+          [
+            -43.6797765,
+            -22.6348608
+          ],
+          [
+            -43.6800059,
+            -22.6346292
+          ],
+          [
+            -43.6804444,
+            -22.6342035
+          ],
+          [
+            -43.6810878,
+            -22.6336393
+          ],
+          [
+            -43.6815543,
+            -22.6333147
+          ],
+          [
+            -43.6861342,
+            -22.630464
+          ],
+          [
+            -43.6897943,
+            -22.6280836
+          ],
+          [
+            -43.6906893,
+            -22.6273186
+          ],
+          [
+            -43.6920066,
+            -22.6260535
+          ],
+          [
+            -43.6937951,
+            -22.6243761
+          ],
+          [
+            -43.6959669,
+            -22.6223846
+          ],
+          [
+            -43.6968405,
+            -22.6217515
+          ],
+          [
+            -43.6972463,
+            -22.6215225
+          ],
+          [
+            -43.6977124,
+            -22.6213227
+          ],
+          [
+            -43.6982958,
+            -22.6211335
+          ],
+          [
+            -43.6988435,
+            -22.6210172
+          ],
+          [
+            -43.6993631,
+            -22.6209194
+          ],
+          [
+            -43.6998199,
+            -22.620884
+          ],
+          [
+            -43.7003289,
+            -22.6208565
+          ],
+          [
+            -43.7008876,
+            -22.6209045
+          ],
+          [
+            -43.7017223,
+            -22.6210573
+          ],
+          [
+            -43.7025605,
+            -22.6212489
+          ],
+          [
+            -43.7030559,
+            -22.6213323
+          ],
+          [
+            -43.7034601,
+            -22.6215056
+          ],
+          [
+            -43.7036517,
+            -22.6216137
+          ],
+          [
+            -43.7038169,
+            -22.6216859
+          ],
+          [
+            -43.7045494,
+            -22.6221055
+          ],
+          [
+            -43.7052111,
+            -22.6224566
+          ],
+          [
+            -43.7056912,
+            -22.6226458
+          ],
+          [
+            -43.706181,
+            -22.6227921
+          ],
+          [
+            -43.706567,
+            -22.6229042
+          ],
+          [
+            -43.7069355,
+            -22.6229089
+          ],
+          [
+            -43.7072037,
+            -22.6229042
+          ],
+          [
+            -43.707492,
+            -22.6228577
+          ],
+          [
+            -43.7078622,
+            -22.6227634
+          ],
+          [
+            -43.7088447,
+            -22.6224764
+          ],
+          [
+            -43.7094506,
+            -22.6223224
+          ],
+          [
+            -43.7099055,
+            -22.622164
+          ],
+          [
+            -43.7103878,
+            -22.6219478
+          ],
+          [
+            -43.7108083,
+            -22.6217267
+          ],
+          [
+            -43.7112428,
+            -22.6214358
+          ],
+          [
+            -43.7116648,
+            -22.6211164
+          ],
+          [
+            -43.7120719,
+            -22.62075
+          ],
+          [
+            -43.7123806,
+            -22.6204059
+          ],
+          [
+            -43.7126617,
+            -22.6199825
+          ],
+          [
+            -43.7129914,
+            -22.6194274
+          ],
+          [
+            -43.7132148,
+            -22.6188621
+          ],
+          [
+            -43.713343,
+            -22.6183954
+          ],
+          [
+            -43.7134195,
+            -22.6178025
+          ],
+          [
+            -43.7134552,
+            -22.6172754
+          ],
+          [
+            -43.7134361,
+            -22.6168537
+          ],
+          [
+            -43.7133157,
+            -22.6163501
+          ],
+          [
+            -43.7130761,
+            -22.6157581
+          ],
+          [
+            -43.7128471,
+            -22.6152862
+          ],
+          [
+            -43.7119121,
+            -22.6134176
+          ],
+          [
+            -43.7117109,
+            -22.6130799
+          ],
+          [
+            -43.7113595,
+            -22.6124448
+          ],
+          [
+            -43.7111598,
+            -22.6120381
+          ],
+          [
+            -43.7108697,
+            -22.6114472
+          ],
+          [
+            -43.7108395,
+            -22.6113858
+          ]
+        ]
+      },
+      "id": "relation/1578818"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/112465254",
+        "electrified": "yes",
+        "gauge": "1600",
+        "oneway": "no",
+        "operator": "SuperVia",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "estimative",
+        "usage": "branch",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 1578818,
+            "reltags": {
+              "colour": "#5194C4",
+              "from": "Paracambi",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Paracambi: Paracambi - Japeri",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "JRI-PBI",
+              "route": "train",
+              "service": "commuter",
+              "to": "Japeri",
+              "type": "route",
+              "wikidata": "Q10318719"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.6699435,
+            -22.6444819
+          ],
+          [
+            -43.6709038,
+            -22.6443111
+          ],
+          [
+            -43.6714321,
+            -22.6441947
+          ],
+          [
+            -43.6720316,
+            -22.644071
+          ],
+          [
+            -43.6726922,
+            -22.6439346
+          ],
+          [
+            -43.6747983,
+            -22.6435375
+          ],
+          [
+            -43.6753154,
+            -22.6434209
+          ],
+          [
+            -43.6758699,
+            -22.643217
+          ],
+          [
+            -43.6762373,
+            -22.6430091
+          ],
+          [
+            -43.6766182,
+            -22.6427132
+          ],
+          [
+            -43.6770133,
+            -22.6422896
+          ]
+        ]
+      },
+      "id": "way/112465254"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/112465255",
+        "bridge": "yes",
+        "electrified": "yes",
+        "gauge": "1600",
+        "layer": "1",
+        "oneway": "no",
+        "operator": "SuperVia",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "Bing",
+        "usage": "branch",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 1578818,
+            "reltags": {
+              "colour": "#5194C4",
+              "from": "Paracambi",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Paracambi: Paracambi - Japeri",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "JRI-PBI",
+              "route": "train",
+              "service": "commuter",
+              "to": "Japeri",
+              "type": "route",
+              "wikidata": "Q10318719"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.6770133,
+            -22.6422896
+          ],
+          [
+            -43.6772746,
+            -22.641897
+          ]
+        ]
+      },
+      "id": "way/112465255"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/112465263",
+        "electrified": "yes",
+        "gauge": "1600",
+        "oneway": "no",
+        "operator": "SuperVia",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "Bing",
+        "usage": "branch",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 1578818,
+            "reltags": {
+              "colour": "#5194C4",
+              "from": "Paracambi",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Paracambi: Paracambi - Japeri",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "JRI-PBI",
+              "route": "train",
+              "service": "commuter",
+              "to": "Japeri",
+              "type": "route",
+              "wikidata": "Q10318719"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.6772746,
+            -22.641897
+          ],
+          [
+            -43.6774471,
+            -22.6415415
+          ],
+          [
+            -43.6775905,
+            -22.6411363
+          ],
+          [
+            -43.6783166,
+            -22.6384887
+          ],
+          [
+            -43.6788672,
+            -22.6368672
+          ],
+          [
+            -43.6791422,
+            -22.6359648
+          ],
+          [
+            -43.6792333,
+            -22.6357112
+          ],
+          [
+            -43.6793702,
+            -22.6354512
+          ],
+          [
+            -43.6794935,
+            -22.6352408
+          ],
+          [
+            -43.6796249,
+            -22.6350428
+          ],
+          [
+            -43.6797765,
+            -22.6348608
+          ],
+          [
+            -43.6800059,
+            -22.6346292
+          ],
+          [
+            -43.6804444,
+            -22.6342035
+          ],
+          [
+            -43.6810878,
+            -22.6336393
+          ],
+          [
+            -43.6815543,
+            -22.6333147
+          ],
+          [
+            -43.6861342,
+            -22.630464
+          ],
+          [
+            -43.6897943,
+            -22.6280836
+          ],
+          [
+            -43.6906893,
+            -22.6273186
+          ],
+          [
+            -43.6920066,
+            -22.6260535
+          ],
+          [
+            -43.6937951,
+            -22.6243761
+          ],
+          [
+            -43.6959669,
+            -22.6223846
+          ],
+          [
+            -43.6968405,
+            -22.6217515
+          ],
+          [
+            -43.6972463,
+            -22.6215225
+          ],
+          [
+            -43.6977124,
+            -22.6213227
+          ],
+          [
+            -43.6982958,
+            -22.6211335
+          ],
+          [
+            -43.6988435,
+            -22.6210172
+          ],
+          [
+            -43.6993631,
+            -22.6209194
+          ],
+          [
+            -43.6998199,
+            -22.620884
+          ],
+          [
+            -43.7003289,
+            -22.6208565
+          ],
+          [
+            -43.7008876,
+            -22.6209045
+          ],
+          [
+            -43.7017223,
+            -22.6210573
+          ],
+          [
+            -43.7025605,
+            -22.6212489
+          ],
+          [
+            -43.7030559,
+            -22.6213323
+          ],
+          [
+            -43.7034601,
+            -22.6215056
+          ],
+          [
+            -43.7036517,
+            -22.6216137
+          ],
+          [
+            -43.7038169,
+            -22.6216859
+          ],
+          [
+            -43.7045494,
+            -22.6221055
+          ],
+          [
+            -43.7052111,
+            -22.6224566
+          ],
+          [
+            -43.7056912,
+            -22.6226458
+          ],
+          [
+            -43.706181,
+            -22.6227921
+          ],
+          [
+            -43.706567,
+            -22.6229042
+          ],
+          [
+            -43.7069355,
+            -22.6229089
+          ],
+          [
+            -43.7072037,
+            -22.6229042
+          ],
+          [
+            -43.707492,
+            -22.6228577
+          ],
+          [
+            -43.7078622,
+            -22.6227634
+          ],
+          [
+            -43.7088447,
+            -22.6224764
+          ],
+          [
+            -43.7094506,
+            -22.6223224
+          ],
+          [
+            -43.7099055,
+            -22.622164
+          ],
+          [
+            -43.7103878,
+            -22.6219478
+          ],
+          [
+            -43.7108083,
+            -22.6217267
+          ],
+          [
+            -43.7112428,
+            -22.6214358
+          ],
+          [
+            -43.7116648,
+            -22.6211164
+          ],
+          [
+            -43.7120719,
+            -22.62075
+          ],
+          [
+            -43.7123806,
+            -22.6204059
+          ],
+          [
+            -43.7126617,
+            -22.6199825
+          ],
+          [
+            -43.7129914,
+            -22.6194274
+          ],
+          [
+            -43.7132148,
+            -22.6188621
+          ],
+          [
+            -43.713343,
+            -22.6183954
+          ],
+          [
+            -43.7134195,
+            -22.6178025
+          ],
+          [
+            -43.7134552,
+            -22.6172754
+          ],
+          [
+            -43.7134361,
+            -22.6168537
+          ],
+          [
+            -43.7133157,
+            -22.6163501
+          ],
+          [
+            -43.7130761,
+            -22.6157581
+          ],
+          [
+            -43.7128471,
+            -22.6152862
+          ],
+          [
+            -43.7119121,
+            -22.6134176
+          ]
+        ]
+      },
+      "id": "way/112465263"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/112465268",
+        "bridge": "yes",
+        "electrified": "yes",
+        "gauge": "1600",
+        "layer": "1",
+        "oneway": "no",
+        "operator": "MRS",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "Bing",
+        "usage": "branch",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 1578818,
+            "reltags": {
+              "colour": "#5194C4",
+              "from": "Paracambi",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Paracambi: Paracambi - Japeri",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "JRI-PBI",
+              "route": "train",
+              "service": "commuter",
+              "to": "Japeri",
+              "type": "route",
+              "wikidata": "Q10318719"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.6693092,
+            -22.6446044
+          ],
+          [
+            -43.6699435,
+            -22.6444819
+          ]
+        ]
+      },
+      "id": "way/112465268"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/112548259",
+        "electrified": "yes",
+        "gauge": "1600",
+        "operator": "SuperVia",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "Bing",
+        "usage": "branch",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 1578818,
+            "reltags": {
+              "colour": "#5194C4",
+              "from": "Paracambi",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Paracambi: Paracambi - Japeri",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "JRI-PBI",
+              "route": "train",
+              "service": "commuter",
+              "to": "Japeri",
+              "type": "route",
+              "wikidata": "Q10318719"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.6535839,
+            -22.644102
+          ],
+          [
+            -43.6542293,
+            -22.6438419
+          ],
+          [
+            -43.6548776,
+            -22.6435808
+          ],
+          [
+            -43.6551297,
+            -22.6435016
+          ],
+          [
+            -43.6554516,
+            -22.6434521
+          ],
+          [
+            -43.655693,
+            -22.6434224
+          ],
+          [
+            -43.6561382,
+            -22.6433927
+          ],
+          [
+            -43.6564782,
+            -22.643415
+          ],
+          [
+            -43.6568673,
+            -22.643459
+          ],
+          [
+            -43.6573291,
+            -22.6435462
+          ],
+          [
+            -43.6575061,
+            -22.6436006
+          ],
+          [
+            -43.6578226,
+            -22.6436996
+          ],
+          [
+            -43.6581767,
+            -22.6438234
+          ],
+          [
+            -43.6585844,
+            -22.643967
+          ],
+          [
+            -43.6589331,
+            -22.6440858
+          ],
+          [
+            -43.6594749,
+            -22.644274
+          ],
+          [
+            -43.6597909,
+            -22.6443909
+          ]
+        ]
+      },
+      "id": "way/112548259"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/719426902",
+        "electrified": "yes",
+        "gauge": "1600",
+        "layer": "-1",
+        "oneway": "no",
+        "operator": "SuperVia",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "Bing",
+        "tunnel": "yes",
+        "usage": "branch",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 1578818,
+            "reltags": {
+              "colour": "#5194C4",
+              "from": "Paracambi",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Paracambi: Paracambi - Japeri",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "JRI-PBI",
+              "route": "train",
+              "service": "commuter",
+              "to": "Japeri",
+              "type": "route",
+              "wikidata": "Q10318719"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.7111598,
+            -22.6120381
+          ],
+          [
+            -43.7108697,
+            -22.6114472
+          ],
+          [
+            -43.7108395,
+            -22.6113858
+          ]
+        ]
+      },
+      "id": "way/719426902"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/719426903",
+        "electrified": "yes",
+        "gauge": "1600",
+        "oneway": "no",
+        "operator": "SuperVia",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "Bing",
+        "usage": "branch",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 1578818,
+            "reltags": {
+              "colour": "#5194C4",
+              "from": "Paracambi",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Paracambi: Paracambi - Japeri",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "JRI-PBI",
+              "route": "train",
+              "service": "commuter",
+              "to": "Japeri",
+              "type": "route",
+              "wikidata": "Q10318719"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.7119121,
+            -22.6134176
+          ],
+          [
+            -43.7117109,
+            -22.6130799
+          ],
+          [
+            -43.7113595,
+            -22.6124448
+          ],
+          [
+            -43.7111598,
+            -22.6120381
+          ]
+        ]
+      },
+      "id": "way/719426903"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/827954080",
+        "electrified": "yes",
+        "gauge": "1600",
+        "operator": "SuperVia",
+        "passenger_lines": "1",
+        "railway": "rail",
+        "source": "Bing",
+        "usage": "branch",
+        "@relations": [
+          {
+            "role": "",
+            "rel": 1578818,
+            "reltags": {
+              "colour": "#5194C4",
+              "from": "Paracambi",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Paracambi: Paracambi - Japeri",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "JRI-PBI",
+              "route": "train",
+              "service": "commuter",
+              "to": "Japeri",
+              "type": "route",
+              "wikidata": "Q10318719"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -43.6597909,
+            -22.6443909
+          ],
+          [
+            -43.660301,
+            -22.6445562
+          ],
+          [
+            -43.6607275,
+            -22.6446899
+          ],
+          [
+            -43.6611258,
+            -22.6447889
+          ],
+          [
+            -43.6615992,
+            -22.6448718
+          ],
+          [
+            -43.6620686,
+            -22.6449089
+          ],
+          [
+            -43.6630503,
+            -22.6449597
+          ],
+          [
+            -43.6638094,
+            -22.6449844
+          ],
+          [
+            -43.6649627,
+            -22.6449918
+          ],
+          [
+            -43.6656037,
+            -22.644977
+          ],
+          [
+            -43.6669368,
+            -22.6449274
+          ],
+          [
+            -43.6675295,
+            -22.6448755
+          ],
+          [
+            -43.6681438,
+            -22.6448087
+          ],
+          [
+            -43.6687017,
+            -22.644727
+          ],
+          [
+            -43.6693092,
+            -22.6446044
+          ]
+        ]
+      },
+      "id": "way/827954080"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5457748669",
+        "name": "Japeri",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.6527813,
+          -22.6447191
+        ]
+      },
+      "id": "node/5457748669"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5457748670",
+        "name": "Lages",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 1578818,
+            "reltags": {
+              "colour": "#5194C4",
+              "from": "Paracambi",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Paracambi: Paracambi - Japeri",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "JRI-PBI",
+              "route": "train",
+              "service": "commuter",
+              "to": "Japeri",
+              "type": "route",
+              "wikidata": "Q10318719"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.7038169,
+          -22.6216859
+        ]
+      },
+      "id": "node/5457748670"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5457748671",
+        "name": "Paracambi",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 1578818,
+            "reltags": {
+              "colour": "#5194C4",
+              "from": "Paracambi",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Paracambi: Paracambi - Japeri",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "JRI-PBI",
+              "route": "train",
+              "service": "commuter",
+              "to": "Japeri",
+              "type": "route",
+              "wikidata": "Q10318719"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.7108697,
+          -22.6114472
+        ]
+      },
+      "id": "node/5457748671"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6753810053",
+        "name": "Paracambi",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.7109327,
+          -22.6114234
+        ]
+      },
+      "id": "node/6753810053"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6753937075",
+        "name": "Japeri",
+        "operator": "SuperVia",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.6528919,
+          -22.6444876
+        ]
+      },
+      "id": "node/6753937075"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6753989453",
+        "name": "Japeri",
+        "operator": "SuperVia",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "train": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.6529159,
+          -22.6445152
+        ]
+      },
+      "id": "node/6753989453"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6754019081",
+        "addr:city": "Japeri",
+        "addr:country": "BR",
+        "addr:postcode": "26375-520",
+        "addr:street": "Rua Lenir Ferreira",
+        "name": "Japeri",
+        "note": "Local sem número",
+        "opening_hours": "Mo-Fr 03:30-00:25; Sa 04:30-21:45; Su 05:10-21:45; PH 05:10-21:45",
+        "operator": "SuperVia",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "ref": "JRI",
+        "train": "yes",
+        "@relations": [
+          {
+            "role": "stop",
+            "rel": 1578818,
+            "reltags": {
+              "colour": "#5194C4",
+              "from": "Paracambi",
+              "interval": "40",
+              "interval:source": "https://www.supervia.com.br/sites/default/files/diagrama_de_linhas_-_horizontal_-_site_-_rev_jul_19.pdf",
+              "name": "Linha Paracambi: Paracambi - Japeri",
+              "network": "SuperVia",
+              "network:wikidata": "Q1125591",
+              "network:wikipedia": "en:SuperVia",
+              "opening_hours": "Mo-Su 04:50-21:00",
+              "operator": "SuperVia",
+              "public_transport:version": "2",
+              "ref": "JRI-PBI",
+              "route": "train",
+              "service": "commuter",
+              "to": "Japeri",
+              "type": "route",
+              "wikidata": "Q10318719"
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.6542293,
+          -22.6438419
+        ]
+      },
+      "id": "node/6754019081"
+    }
+  ]
+}
