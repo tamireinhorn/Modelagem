@@ -17,13 +17,17 @@ class RamalDict(TypedDict):
 
 # Ramais são pensados como sendo sempre em direção ao centro, por pendularidade, mesmo que o nome não reflita isso no momento.
 RAMAIS_DICT: dict[str, RamalDict] = {
-    # 'VIN-SAR': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24], 'end_stop_id':'SAR', 'route_ids_to_consider': [9963644]},
-    # 'GIM-SAR': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25], 'end_stop_id':'SAR', 'route_ids_to_consider':[9963673]},
-    # 'SAR-CBL': {'geojson_path': 'CBL_SAR.geojson', 'pdf_pages': [8,15,22], 'end_stop_id':'CBL', 'route_ids_to_consider': [1306884, 6018221]},
-    # 'BRX-CBL': {'geojson_path': 'BRX_CBL.geojson','pdf_pages': [9,16,23], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963650]},
-    # 'SCZ-CBL': {'geojson_path': 'SCZ_CBL.geojson','pdf_pages': [1,12,19], 'end_stop_id': 'CBL', 'route_ids_to_consider':[6432130]},
-    # 'JRI-CBL': {'geojson_path': 'JRI_CBL.geojson','pdf_pages': [2,13,20], 'end_stop_id': 'CBL', 'route_ids_to_consider':[6432247]},
-    #'DEO-CBL': {'geojson_path': 'DEO_CBL.geojson','pdf_pages': [3], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963664]},
+    'VIN-SAR': {'geojson_path': 'SAR_VIN.geojson', 'pdf_pages': [10,17,24], 'end_stop_id':'SAR', 'route_ids_to_consider': [9963644]},
+    'GIM-SAR': {'geojson_path': 'SAR_GIM.geojson', 'pdf_pages': [11,18,25], 'end_stop_id':'SAR', 'route_ids_to_consider':[9963673]},
+    'SAR-CBL': {'geojson_path': 'SAR_CBL.geojson', 'pdf_pages': [8,15,22], 'end_stop_id':'CBL', 'route_ids_to_consider': [1306884, 6018221]},
+    'BRX-CBL': {'geojson_path': 'BRX_CBL.geojson','pdf_pages': [9,16,23], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963650]},
+    'SCZ-CBL': {'geojson_path': 'SCZ_CBL.geojson','pdf_pages': [1,12,19], 'end_stop_id': 'CBL', 'route_ids_to_consider':[6432130]},
+    'JRI-CBL': {'geojson_path': 'JRI_CBL.geojson','pdf_pages': [2,13,20], 'end_stop_id': 'CBL', 'route_ids_to_consider':[6432247]},
+    'DEO-CBL': {'geojson_path': 'DEO_CBL.geojson','pdf_pages': [3], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963664]},
+    'PBI-JRI': {'geojson_path': 'PBI_JRI.geojson','pdf_pages': [4,5,14,21], 'end_stop_id': 'JRI', 'route_ids_to_consider':[1578818]},
+    'GRM-CBL': {'geojson_path': 'GRM_CBL.geojson','pdf_pages': [6], 'end_stop_id': 'CBL', 'route_ids_to_consider':[9963672]},
+    'SAR-GRM': {'geojson_path': 'SAR_GRM.geojson','pdf_pages': [7], 'end_stop_id': 'GRM', 'route_ids_to_consider':[9963666]},
+
 }
 IDENTIFY_SERVICES_DICT : dict[str, ServiceDict] 
 IDENTIFY_SERVICES_DICT = {
@@ -171,7 +175,10 @@ HEADSIGN_DICT = {
     'Japeri': 'Japeri',
     'JAPII': 'Japeri',
     'Nova Iguaçu': 'Nova Iguaçu',
-    'Deodoro': 'Deodoro'
+    'Deodoro': 'Deodoro',
+    'PARII': 'Paracambi',
+    'Paracambi': 'Paracambi',
+    'Gramacho': 'Gramacho'
     
 }
 ROUTE_DICT = {
@@ -182,6 +189,9 @@ ROUTE_DICT = {
     'SANTA CRUZ': 'SCZ-CBL',
     'JAPERI': 'JRI-CBL',
     'DEODORO': 'DEO-CBL',
+    'PARACAMBI': 'PBI-JRI',
+    'GRAMACHO': 'GRM-CBL',
+    'GRM-SAR': 'SAR-GRM'
 
 }
 #Vale lembrar que, entre Santa Cruz e Deodoro, o trem expresso para em todas as estações. 
