@@ -2,6 +2,7 @@
 
 ## Disclaimer
 Estes dados não são oficiais de qualquer órgão público do estado do Rio de Janeiro, da Trens RJ, da Supervia, AGETRANSP ou qualquer outro ente ou empresa. Os dados usados são públicos, mas a metodologia é minha, e os erros também. Estes dados não devem ser tomados como verdade absoluta, nem devem ser usados para planejamento diário de deslocamento dos passageiros.
+Foram modelados todos os ramais atualmente disponíveis, bem como todas as viagens no quadro de horários mencionado anteriormente.
 
 ## Motivação
 
@@ -35,7 +36,7 @@ Caso o serviço seja expresso, a lista de paradas foi obtida mediante consulta a
 
 
 ## Como usar
-Os arquivos .txt necessários já estão no repositório e se manterão atualizados tanto quanto possível. Para gerar os arquivos dinâmicos, como `trips.txt, stop_times.txt` basta rodar o processo `geojson_extractor_stops.py`. O ambiente usado para o código foi feito via uv. 
+Os arquivos .txt necessários já estão no repositório, na pasta `out` e se manterão atualizados tanto quanto possível. Para gerar os arquivos dinâmicos, como `trips.txt, stop_times.txt` basta rodar o processo `geojson_extractor_stops.py`. O ambiente usado para o código foi feito via uv. 
 
 ## Licença
 Geometria derivada do OpenStreetMap (ODbL).
