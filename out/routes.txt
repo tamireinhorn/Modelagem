@@ -4,4 +4,7 @@
 "SAR-CBL","1","SAR-CBL","Saracuruna-Central do Brasil","2","FA8835","000000"
 "BRX-CBL","1","BRX-CBL","Belford Roxo-Central do Brasil","2","660066","FFFFFF"
 "SCZ-CBL","1","SCZ-CBL","Santa Cruz-Central do Brasil","2","629F3F","000000"
-"JRI-CBL","1","SCZ-CBL","Santa Cruz-Central do Brasil","2","0fa2db","000000"
+"JRI-CBL","1","JRI-CBL","Japeri-Central do Brasil","2","0fa2db","000000"
+"DEO-CBL","1","DEO-CBL","Deodoro-Central do Brasil","2","F60619","000000"
+"PBI-JRI","1","PBI-JRI","Paracambi-Japeri","2","5194C4","000000"
+"GRM-CBL","1","GRM-CBL","Gramacho-Central do Brasil","2","FA8835","000000"
